@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a0c10">
+  <title>How it works · Deep Stacks</title>
+  <meta name="description" content="How Deep Stacks, the Harvard daily dive, is played and scored.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Deep Stacks">
+  <meta property="og:title" content="How it works · Deep Stacks">
+  <meta property="og:description" content="How Deep Stacks, the Harvard daily dive, is played and scored.">
+  <meta property="og:url" content="https://anthonyasc23.github.io/deep-stacks/about.html">
+  <meta property="og:image" content="https://anthonyasc23.github.io/deep-stacks/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Deep <span>Stacks</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Daily dive</a>
+      <a href="unlimited.html">Unlimited</a>
+      <a href="about.html" aria-current="page">How it works</a>
+    </nav>
+  </header>
+
+  <main class="prose">
+    <p class="eyebrow">How it works</p>
+    <h1>Go down, not across.</h1>
+    <p>Deep Stacks is a daily Harvard trivia dive. You get <span data-fill="prompts">seven</span> prompts.
+      For each one you name a single thing that fits. Any correct answer counts, but the rarer
+      your answer, the further down the stacks you go.</p>
+
+    <h2>The rules</h2>
+    <p>Every prompt has a <span data-fill="seconds">25</span>-second clock. Guess as many times as you
+      like before it runs out. A guess the catalog does not recognise costs you nothing but
+      time. The first answer the catalog does recognise is final, so go for your deepest one
+      first. If the clock runs out with nothing shelved, the prompt is a miss. Whatever is
+      sitting in the box when time is up still gets checked. The Veritas answer is not
+      handed to you afterwards: it stays hidden unless you choose to look.</p>
+    <p>Spelling does not have to be perfect. Capitals, accents, punctuation and spacing are
+      ignored, and common nicknames are accepted, so “pfoho” and “mass ave” both work. Small
+      typos are forgiven: one slip in a short answer, two or three in a long one. Doubling a
+      letter, or missing a double, is fine on its own, so “Elliott” finds Eliot. Answers of
+      four letters or fewer have to be exact, and so do numbers, so “Stat 111” is never read
+      as “Stat 110”.</p>
+    <p>The daily dive is the same <span data-fill="prompts">seven</span> prompts for everyone, and it
+      changes at midnight your time. Prompts are dealt from a pool of about fifty, and none
+      comes back until the pool has been used up. Unlimited deals you a fresh set whenever
+      you want, without touching your streak.</p>
+
+    <h2>The tiers</h2>
+    <p>Every answer sits in a tier, and every tier is worth a fixed number of feet.
+      <span data-fill="Prompts">Seven</span> prompts make <span data-fill="max">700</span> feet the floor.</p>
+    <ul class="tiers">
+      <li><span class="dot t-veritas"></span><b>Veritas</b><span><span data-points="veritas">100</span> ft. The one gem answer chosen for each prompt.</span></li>
+      <li><span class="dot t-deepcut"></span><b>Deep Cut</b><span><span data-points="deepcut">75</span> ft. Few people come down this far.</span></li>
+      <li><span class="dot t-concentrator"></span><b>Concentrator</b><span><span data-points="concentrator">50</span> ft. Below street level. It takes real familiarity.</span></li>
+      <li><span class="dot t-firstyear"></span><b>First-Year</b><span><span data-points="firstyear">25</span> ft. You have been here a semester.</span></li>
+      <li><span class="dot t-tourist"></span><b>Tourist</b><span><span data-points="tourist">10</span> ft. You could get this from the tour.</span></li>
+      <li><span class="dot t-clever"></span><b>Too Clever</b><span><span data-points="clever">10</span> ft. The go-to “obscure” pick that is not actually obscure, so it scores like the obvious one.</span></li>
+      <li><span class="dot t-miss"></span><b>Miss</b><span><span data-points="miss">0</span> ft. The clock ran out with nothing shelved.</span></li>
+    </ul>
+    <p>Your rank at the end, from Yard Tourist up to Veritas, goes by your average depth
+      per prompt.</p>
+
+    <h2>Questions</h2>
+    <h3>How are the tiers decided?</h3>
+    <p>By hand. Each answer is placed in a tier by an estimate of how unlikely a typical
+      Harvard student is to say it. The tiers do not come from real player data, so you may
+      disagree with some of them.</p>
+    <h3>Why is the Veritas answer sometimes less obscure than a Deep Cut?</h3>
+    <p>The gem is picked for being satisfying to land on, not only for being rare. It should
+      be something a few players actually get.</p>
+    <h3>Why was my answer not accepted?</h3>
+    <p>The answer lists are built by hand and will have gaps. Harvard also changes: clubs,
+      libraries, and concentrations get renamed. If a fair answer is missing, it can be added
+      to the answer file.</p>
+    <h3>Does the clock pause if I switch tabs or reload?</h3>
+    <p>No. The clock runs in real time, and reloading the page does not reset it. The time
+      between prompts is yours, though: the next clock only starts when you ask for the next
+      prompt.</p>
+    <h3>Where is my progress saved?</h3>
+    <p>In this browser only. Nothing is sent anywhere, and there are no accounts. Clearing
+      your browser data resets your streak.</p>
+    <h3>Is this an official Harvard site?</h3>
+    <p>No. It is a fan project and is not affiliated with or endorsed by Harvard University.
+      The idea of a daily dive scored by rarity comes from
+      <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a>, which is
+      worth playing. Deep Stacks is a separate project with its own questions and code.</p>
+
+    <p style="margin-top:2rem"><a class="btn primary" href="index.html">Start today’s dive</a></p>
+  </main>
+
+  <footer class="site-footer">
+    A fan project. Not affiliated with Harvard University. Inspired by
+    <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a>.
+  </footer>
+
+  <script src="js/core.js"></script>
+  <script>
+    /* Keep the numbers on this page in step with js/core.js. */
+    (function () {
+      var C = window.DSCore;
+      if (!C) { return; }
+      var words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+      var count = words[C.PROMPTS_PER_DIVE] || String(C.PROMPTS_PER_DIVE);
+      var values = {
+        prompts: count,
+        Prompts: count.charAt(0).toUpperCase() + count.slice(1),
+        seconds: C.SECONDS_PER_PROMPT,
+        max: C.MAX_DEPTH
+      };
+      Array.prototype.forEach.call(document.querySelectorAll("[data-fill]"), function (el) {
+        el.textContent = values[el.getAttribute("data-fill")];
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-points]"), function (el) {
+        el.textContent = C.TIERS[el.getAttribute("data-points")].points;
+      });
+    })();
+  </script>
+</body>
+</html>
