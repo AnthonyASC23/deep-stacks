@@ -42,6 +42,19 @@
   function persist() {
     if (MODE === "daily") { save("daily:" + state.key, state); }
   }
+
+  /* Every change on this page is saved at once, so if the saved dive differs from the one
+     in memory, something else moved it on: another tab, or a later page, while the browser
+     had this one put away (the Back button brings such a page back exactly as it was).
+     Follow the saved dive instead of acting on the stale one. True if the page caught up. */
+  function follow() {
+    if (MODE !== "daily" || !state) { return false; }
+    var saved = load("daily:" + state.key);
+    if (!usable(saved) || JSON.stringify(saved) === JSON.stringify(state)) { return false; }
+    state = saved;
+    render();
+    return true;
+  }
   function stats() {
     return load("stats") || { played: 0, streak: 0, maxStreak: 0, best: 0, lastKey: null };
   }
@@ -172,6 +185,7 @@
   }
 
   function begin() {
+    if (follow()) { return; }
     if (!state.ids) {
       var dealt = C.deal(PROMPTS, load("deck"));
       save("deck", dealt.deck);
@@ -342,6 +356,7 @@
 
   /* The clock ran out. Whatever is sitting in the box gets one last look. */
   function timeUp() {
+    if (follow()) { return; }
     var prompt = currentPrompt();
     var input = document.getElementById("guess");
     var typed = input ? input.value.trim() : "";
@@ -352,7 +367,7 @@
 
   function submit(text) {
     var guess = text.trim();
-    if (state.revealing) { return; }
+    if (state.revealing || follow()) { return; }
     if (!guess) { document.getElementById("guess").focus(); return; }     // an empty Shelve it: back to the box
     if (Date.now() >= state.deadline) { timeUp(); return; }
     var prompt = currentPrompt();
@@ -434,6 +449,7 @@
   }
 
   function advance() {
+    if (follow()) { return; }
     state.revealing = false;
     if (finished()) { finish(); }
     persist();
@@ -581,8 +597,8 @@
   }
 
   /* Catch up at once when the tab comes back, instead of waiting for a slowed-down timer. */
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden || !state) { return; }
+  function comeBack() {
+    if (document.hidden || !state || follow()) { return; }
     if (MODE === "daily" && !state.started && C.dateKey(new Date()) !== today) {
       window.location.reload();                        // left open overnight: fetch the new day's dive
       return;
@@ -590,6 +606,10 @@
     if (state.started && !state.revealing && state.deadline && !finished() && Date.now() >= state.deadline) {
       timeUp();
     }
+  }
+  document.addEventListener("visibilitychange", comeBack);
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) { comeBack(); }                   // brought back by the Back or Forward button
   });
 
   /* The same dive open in another tab: follow whatever that tab just did, so the two

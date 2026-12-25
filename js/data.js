@@ -32,9 +32,11 @@ var DS_PROMPTS = [
       veritas: [["Dudley", "dudley community", "dudley co-op", "the co-op"]],
       deepcut: [],
       concentrator: ["Cabot", "Currier"],
-      firstyear: ["Winthrop", "Kirkland", "Quincy", "Dunster", "Mather", ["Leverett", "lev"]],
+      firstyear: [
+        "Winthrop", "Kirkland", "Quincy", ["Dunster", "dunst"], "Mather", ["Leverett", "lev"]
+      ],
       tourist: ["Lowell", "Adams", "Eliot"],
-      clever: [["Pforzheimer", "pfoho"]]
+      clever: [["Pforzheimer", "pfoho", "pforz", "pfo"]]
     }
   },
 
@@ -130,7 +132,7 @@ var DS_PROMPTS = [
         ["Mastodon (Eliot)", "mastodons", "eliot mastodon", "eliot mastodons", "elephant", "eliot elephant"]
       ],
       firstyear: [
-        ["Gorilla (Mather)", "gorillas", "mather gorilla", "mather gorillas"],
+        ["Gorilla (Mather)", "gorillas", "mather gorilla", "mather gorillas", "mather lion"],
         ["Lion (Winthrop)", "lions", "winthrop lion", "winthrop lions"],
         ["Hare (Leverett)", "hares", "rabbit", "rabbits", "bunny", "bunnies", "bunny rabbit", "leverett hare", "leverett hares", "leverett rabbit", "leverett rabbits", "leverett bunny", "leverett bunnies", "lev hare", "lev rabbit", "lev bunny"]
       ],
@@ -148,7 +150,7 @@ var DS_PROMPTS = [
     prompt: "Name a stop on the Harvard campus tour.",
     short: "Tour stop",
     strip: ["house", "building", "dorm", "dormitory"],
-    veritasNote: "The oak pump near Hollis Hall is a replica given by Radcliffe for Harvard's 350th; the 1764 original was the Yard's only water source until 1863.",
+    veritasNote: "The oak pump near Hollis Hall is a replica given by Radcliffe for Harvard's 350th; the original, installed in 1764, was destroyed in 1901.",
     answers: {
       veritas: [
         ["The College Pump (Old Yard)", "pump", "water pump", "old yard pump", "yard pump", "harvard yard pump", "hollis pump", "wooden pump", "old pump", "harvard pump", "old yard water pump", "wooden water pump"]
@@ -156,8 +158,8 @@ var DS_PROMPTS = [
       deepcut: [
         ["Harvard Indian College Site", "indian college", "harvard indian college", "indian college plaque", "indian college site"],
         ["Johnston Gate Guardhouse", "guardhouse", "guard house", "gatehouse", "guard shack", "guard booth", "security booth", "johnston guardhouse"],
-        ["Canaday Hall", "canaday"], ["Porcellian Club", "porcellian", "porc", "pc"],
-        ["Agassiz House (Radcliffe Yard)", "radcliffe yard", "admissions visitor center", "admissions office"],
+        ["Canaday Hall", "canaday"], ["Porcellian Club", "porcellian", "porc"],
+        ["Agassiz House (Radcliffe Yard)", "radcliffe yard"],
         ["Carpenter Center for the Visual Arts", "carpenter center", "carpenter", "ccva", "le corbusier building", "corbusier"],
         ["Barker Center", "barker", "barker center for the humanities"], "The Harvard Shop",
         ["Cambridge Common", "common"]
@@ -178,17 +180,17 @@ var DS_PROMPTS = [
         ["Annenberg Hall", "annenberg", "berg", "annenberg dining hall", "first-year dining hall", "freshman dining hall"],
         ["Sanders Theatre", "sanders", "sanders theater"],
         ["Tercentenary Theatre", "tercentenary theater", "tercentenary"],
-        ["The Old Yard", "first-year dorms", "first-year dorm", "first-year dormitories", "freshman dorms", "freshman dorm", "freshman dormitories", "freshmen dorms", "yard dorms", "old yard dorms"],
+        ["The Old Yard", "yard dorms", "old yard dorms"],
         ["Sever Hall", "sever", "whispering arch", "sever arch", "sever hall arch", "sever whispering arch"],
-        ["Smith Campus Center", "smith center", "smith", "campus center", "holyoke center", "visitor center", "harvard visitor center", "information center", "harvard information center"],
+        ["Smith Campus Center", "smith center", "campus center", "holyoke center", "visitor center", "harvard visitor center", "information center", "harvard information center", "smith"],
         ["Lampoon Castle", "lampoon", "harvard lampoon", "harvard lampoon castle", "castle"]
       ],
       tourist: [
-        ["John Harvard Statue", "john harvard", "statue", "harvard statue", "statue of john harvard", "statue of three lies", "statue of 3 lies", "three lies"],
+        ["John Harvard Statue", "john harvard", "statue", "harvard statue", "statue of john harvard", "statue of three lies", "statue of 3 lies", "three lies", "three lies statue"],
         ["Widener Library", "widener", "widener memorial library", "harry elkins widener memorial library", "widener steps"],
         ["Harvard Yard", "yard"], ["Johnston Gate", "johnston", "main gate"],
         ["Memorial Hall", "mem hall", "memorial"], ["Memorial Church", "memchurch"],
-        ["Science Center (now Zimmer Hall)", "harvard science center", "science center plaza", "science centre", "sci center", "plaza", "sc", "zimmer hall", "zimmer"],
+        ["Science Center (Zimmer Hall)", "harvard science center", "science center plaza", "science centre", "sci center", "plaza", "zimmer hall", "zimmer"],
         ["Harvard Square", "square", "out of town news", "kiosk", "harvard square kiosk", "harvard t stop", "harvard station", "t stop"]
       ],
       clever: []
@@ -206,23 +208,24 @@ var DS_PROMPTS = [
     answers: {
       veritas: [["Tozzer", "anthropology library"]],
       deepcut: [
-        ["Harvard Map Collection", "maps"], "Dumbarton Oaks",
+        ["Harvard Map Collection", "maps"], ["Dumbarton Oaks", "dumbarton oaks research library"],
         ["Ernst Mayr Library", "mayr", "mcz library"],
         ["Birkhoff Mathematical Library", "birkhoff", "math library", "mathematics library"],
         ["Robbins Library of Philosophy", "robbins", "philosophy library"],
-        ["Botany Libraries", "botany"], "Child Memorial Library"
+        ["Botany Libraries", "botany"], "Child Memorial Library",
+        ["Fung Library", "hc fung library"]
       ],
       concentrator: [
-        ["Gutman", "education library"], ["Loeb Music Library", "music library", "loeb"],
+        ["Gutman", "education library"], ["Loeb Music Library", "music library"],
         "Fine Arts Library", "Harvard-Yenching", ["University Archives", "archives"],
         ["Schlesinger", "radcliffe library"],
         ["Divinity School Library", "andover-harvard", "andover-harvard theological library", "divinity library"],
-        ["Frances Loeb Library", "design library", "gsd library", "loeb design"],
+        ["Frances Loeb Library", "design library", "gsd library", "loeb design", "loeb"],
         ["Kennedy School Library", "hks library", "kennedy"]
       ],
       firstyear: [
         ["Cabot Science Library", "cabot"], "Pusey",
-        ["Baker Library", "baker bloomberg", "business school library", "hbs library"],
+        ["Baker Library", "baker bloomberg", "business school library", "hbs library", "baker library bloomberg center"],
         ["Langdell (Law School Library)", "law school library", "law library"],
         ["Countway", "countway library of medicine", "medical library", "medical school library"]
       ],
@@ -236,28 +239,32 @@ var DS_PROMPTS = [
     prompt: "Name a Harvard museum or collection.",
     short: "Museum",
     strip: ["museum", "museums", "harvard", "of"],
-    veritasNote: "The Collection of Historical Scientific Instruments lives in Zimmer Hall, the building long known as the Science Center.",
+    veritasNote: "The Collection of Historical Scientific Instruments lives in the Science Center, now being renamed Zimmer Hall.",
     answers: {
       veritas: [
         ["Collection of Historical Scientific Instruments", "scientific instruments", "historical scientific instruments", "chsi", "putnam gallery"]
       ],
       deepcut: [
-        ["Mineralogical and Geological Museum", "mineralogical", "geological museum"],
+        ["Mineralogical and Geological Museum", "mineralogical", "geological museum", "harvard mineral collection"],
         ["Harvard University Herbaria", "herbaria", "herbarium"],
-        ["Warren Anatomical Museum", "warren"]
+        ["Warren Anatomical Museum", "warren"], "Dumbarton Oaks", "Harvard Map Collection",
+        ["Harvard University Archives", "harvard archives"], "Harvard Theatre Collection",
+        "Woodberry Poetry Room",
+        ["Schlesinger Library", "schlesinger", "radcliffe schlesinger library"],
+        ["Harvard Forest (Fisher Museum)", "fisher museum"]
       ],
       concentrator: [
         ["Carpenter Center", "carpenter", "carpenter center for the visual arts"],
         ["Museum of the Ancient Near East", "semitic museum", "hmane"],
-        ["Harvard Film Archive", "hfa"]
+        ["Harvard Film Archive", "hfa"], ["Houghton Library", "houghton"]
       ],
       firstyear: [
         ["Peabody Museum", "peabody museum of archaeology and ethnology"],
         ["Museum of Comparative Zoology", "mcz", "zoology"], ["Arnold Arboretum", "arboretum"]
       ],
       tourist: [
-        ["Harvard Art Museums", "fogg", "ham", "busch-reisinger", "sackler"],
-        ["Museum of Natural History", "hmnh", "glass flowers"]
+        ["Harvard Art Museums", "fogg", "ham", "busch-reisinger", "sackler", "arthur m. sackler museum", "arthur sackler museum"],
+        ["Museum of Natural History", "hmnh", "glass flowers", "botanical museum", "ware collection of blaschka glass models"]
       ],
       clever: []
     }
@@ -272,14 +279,15 @@ var DS_PROMPTS = [
     answers: {
       veritas: [["Adams Pool Theatre", "pool", "adams house pool theatre"]],
       deepcut: [
-        ["Leverett Library Theater", "leverett old library", "lev library"],
-        ["Queen's Head", "cambridge queens head", "queens head pub"], "ArtLab",
-        ["Harvard Film Archive", "hfa", "film archive"]
+        ["Leverett Library Theater", "leverett old library", "lev library", "leverett house theater"],
+        ["Queen's Head", "queens head pub", "cambridge queens head"], "ArtLab",
+        ["Harvard Film Archive", "hfa", "film archive"],
+        ["Goel Center for Creativity & Performance (A.R.T., opens 2027)", "goel center", "a.r.t. allston", "goel", "allston art"]
       ],
       concentrator: [
         ["Loeb Experimental Theater", "loeb ex", "the ex"],
         ["Lowell Lecture Hall", "lowell lecture"], ["Holden Chapel", "holden"],
-        ["Oberon", "club oberon", "zero arrow theatre"], ["Harvard Dance Center", "dance center"]
+        ["Oberon", "club oberon"], ["Harvard Dance Center", "dance center"]
       ],
       firstyear: [
         ["Agassiz Theatre", "the ag"],
@@ -288,7 +296,8 @@ var DS_PROMPTS = [
         ["Memorial Church", "memchurch"], "Tercentenary Theatre"
       ],
       tourist: [
-        ["Sanders Theatre", "memorial hall"], ["Loeb Drama Center", "loeb", "loeb mainstage"]
+        ["Sanders Theatre", "memorial hall", "mem hall"],
+        ["Loeb Drama Center", "loeb", "loeb mainstage", "american repertory theater", "a.r.t."]
       ],
       clever: []
     }
@@ -306,17 +315,17 @@ var DS_PROMPTS = [
         ["Mignone Field", "mignone"], ["Ohiri Field", "ohiri"],
         ["Cumnock Field", "cumnock", "cumnock fields"],
         ["Harvard Sailing Center", "sailing center"], ["Berylson Field", "berylson"],
-        ["Carey Cage", "carey"]
+        ["Carey Cage", "carey"], ["Shad Hall", "hbs gym", "shad"]
       ],
       concentrator: [
         ["Jordan Field", "jordan"], ["O'Donnell Field", "odonnell"],
         ["Gordon Indoor Track", "gordon track", "gordon"], ["McCurdy Track", "mccurdy"],
         ["Beren Tennis Center", "beren"], ["Dillon Field House", "dillon"], "Soldiers Field",
         ["QRAC", "quadrangle recreational athletic center", "quad rac"],
-        ["Palmer Dixon", "palmer dixon courts", "palmer dixon strength center"]
+        ["Palmer Dixon Strength and Conditioning Center", "palmer dixon strength center", "palmer dixon"]
       ],
       firstyear: [
-        ["Lavietes Pavilion", "lavietes", "briggs cage", "briggs athletic center"],
+        ["Lavietes Pavilion", "lavietes", "briggs cage", "briggs athletic center", "briggs"],
         ["Bright-Landry Hockey Center", "bright", "bright landry", "bright hockey center", "bright arena", "watson rink", "watson"],
         ["Blodgett Pool", "blodgett"], ["Hemenway Gymnasium", "hemenway", "hemenway gym"],
         ["Weld Boathouse", "weld"], ["Newell Boathouse", "newell"], ["Murr Center", "murr"]
@@ -352,7 +361,7 @@ var DS_PROMPTS = [
         ["Winthrop House renewal", "beren", "winthrop beren"], "Dunster House renewal",
         ["Quincy House renewal (Stone Hall)", "stone hall", "old quincy"],
         ["Leverett House renewal (McKinlock Hall)", "mckinlock", "old leverett"],
-        ["Goel Center (new home of the A.R.T.)", "art", "new art", "art theater", "art theatre", "new art theater", "american repertory theater", "american repertory theatre", "american rep", "goel center for creativity and performance", "david and stacey goel center"],
+        ["Goel Center (new home of the A.R.T.)", "new art", "art theater", "art theatre", "new art theater", "american repertory theater", "american repertory theatre", "american rep", "goel center for creativity and performance", "david and stacey goel center", "art allston"],
         ["Pritzker Hall (new economics building)", "economics building", "new economics building", "econ building", "new econ building", "pritzker economics building", "economics department building"],
         ["Kennedy School campus transformation", "kennedy school", "hks", "kennedy", "kennedy school of government"],
         ["Widener Library renovation (1999-2004)", "widener stacks"]
@@ -383,7 +392,8 @@ var DS_PROMPTS = [
       deepcut: [
         ["Eli and Edythe Broad", "broad", "eli broad", "edythe broad", "broads", "eli l broad", "edythe and eli broad", "broad foundation", "eli and edythe broad foundation"],
         ["Les Wexner", "wexner", "leslie wexner", "leslie h wexner", "les and abigail wexner", "leslie and abigail wexner", "abigail and leslie wexner", "abigail wexner", "wexners", "wexner foundation"],
-        ["Ludwig Cancer Research", "ludwig", "daniel ludwig", "daniel k ludwig", "d k ludwig", "ludwig fund", "ludwig institute", "ludwig institute for cancer research"]
+        ["Ludwig Cancer Research", "ludwig", "daniel ludwig", "daniel k ludwig", "d k ludwig", "ludwig fund", "ludwig institute", "ludwig institute for cancer research"],
+        ["Terry and Susan Ragon", "ragon", "terry ragon", "susan ragon", "phillip ragon", "phillip terry ragon", "susan and terry ragon", "ragons", "ragon institute", "ragon foundation"]
       ],
       concentrator: [
         ["Len Blavatnik", "blavatnik", "leonard blavatnik", "sir leonard blavatnik", "sir len blavatnik", "blavatnik family foundation", "blavatnik foundation", "blavatnik family"],
@@ -392,7 +402,7 @@ var DS_PROMPTS = [
         ["David and Stacey Goel", "goel", "david goel", "stacey goel", "david e goel", "stacey and david goel", "goels"]
       ],
       firstyear: [
-        ["Gerald Chan (Morningside Foundation)", "chan", "gerald l chan", "morningside", "morningside foundation", "ronnie chan", "gerald and ronnie chan", "ronnie and gerald chan", "chan family", "chan brothers", "th chan"],
+        ["Gerald Chan (Morningside Foundation)", "gerald l chan", "morningside", "morningside foundation", "gerald and ronnie chan", "ronnie and gerald chan", "chan family", "chan brothers", "th chan"],
         ["Michael Bloomberg", "bloomberg", "mike bloomberg", "michael r bloomberg", "bloomberg philanthropies", "bloomberg family foundation", "bloomberg foundation"],
         ["Penny Pritzker", "pritzker", "penny s pritzker"],
         ["Stuart and Jennifer Zimmer", "zimmer", "stuart zimmer", "jennifer zimmer", "stu zimmer", "jennifer and stuart zimmer", "zimmers", "zimmer family foundation", "zimmer family", "zimmer foundation"]
@@ -400,8 +410,7 @@ var DS_PROMPTS = [
       tourist: [
         ["Ken Griffin", "griffin", "kenneth griffin", "kenneth c griffin", "ken c griffin"],
         ["Mark Zuckerberg and Priscilla Chan", "zuckerberg", "mark zuckerberg", "zuck", "priscilla chan", "priscilla chan and mark zuckerberg", "zuckerberg and chan", "chan zuckerberg", "chan zuckerberg initiative", "czi", "zuckerbergs", "chan zuckerberg foundation"],
-        ["John Paulson", "paulson", "john a paulson"],
-        ["Gates Foundation (Bill Gates)", "gates", "bill gates", "bill and melinda gates foundation", "bill and melinda gates", "bill gates foundation", "melinda gates", "melinda french gates", "bmgf"]
+        ["John Paulson", "paulson", "john a paulson"]
       ],
       clever: []
     }
@@ -428,19 +437,19 @@ var DS_PROMPTS = [
         ["Robert Breck Brigham Hospital", "robert breck", "robert brigham", "robert b brigham", "rbbh"]
       ],
       concentrator: [
-        ["Massachusetts Eye and Ear", "mass eye and ear", "mee", "meei", "massachusetts eye and ear infirmary", "mass eye and ear infirmary", "eye and ear", "eye and ear infirmary", "mass eye"],
+        ["Massachusetts Eye and Ear", "mass eye and ear", "mee", "meei", "massachusetts eye and ear infirmary", "mass eye and ear infirmary", "eye and ear", "eye and ear infirmary", "mass eye", "mees"],
         ["Cambridge Health Alliance", "cha", "cambridge hospital", "cambridge city hospital", "cambridge health", "cha cambridge", "somerville hospital", "cha somerville", "everett hospital", "cha everett"],
         ["Joslin Diabetes Center", "joslin", "joslin clinic"],
         ["Spaulding Rehabilitation Hospital", "spaulding", "spaulding rehab", "spaulding rehabilitation network"],
-        ["VA Boston Healthcare System", "va", "va boston", "boston va", "veterans affairs", "veterans affairs boston", "veterans affairs boston healthcare system", "veterans administration", "veterans hospital", "west roxbury va", "west roxbury", "jamaica plain va", "brockton va"]
+        ["VA Boston Healthcare System", "va", "va boston", "boston va", "veterans affairs", "veterans affairs boston", "veterans affairs boston healthcare system", "veterans administration", "veterans hospital", "west roxbury va", "west roxbury", "jamaica plain va"]
       ],
       firstyear: [
         ["Dana-Farber Cancer Institute", "dana farber", "dfci", "farber", "dana farber cancer center", "dana farber institute", "sidney farber cancer institute", "sidney farber"],
-        ["Beth Israel Deaconess Medical Center", "beth israel", "bidmc", "bi", "bid", "bi deaconess", "beth israel lahey", "beth israel lahey health", "bilh"],
+        ["Beth Israel Deaconess Medical Center", "beth israel", "bidmc", "bi", "bid", "bi deaconess"],
         ["Mount Auburn Hospital", "mt auburn"]
       ],
       tourist: [
-        ["Massachusetts General Hospital", "mgh", "mass general", "mass gen", "mass general brigham", "mgb", "mass general for children", "mghfc"],
+        ["Massachusetts General Hospital", "mgh", "mass general", "mass gen", "mass general for children", "mghfc"],
         ["Brigham and Women's Hospital", "brigham", "brighams", "bwh", "brigham and women"],
         ["Boston Children's Hospital", "children's", "children's hospital boston", "bch"]
       ],
@@ -461,21 +470,24 @@ var DS_PROMPTS = [
         ["Bloomberg Center for Cities", "bloomberg"],
         ["Center for International Development", "cid"], "Reischauer Institute", "Korea Institute",
         "Asia Center", "Harvard-Yenching Institute",
-        ["Mittal South Asia Institute", "mittal", "south asia"],
+        ["Lakshmi Mittal and Family South Asia Institute", "mittal", "south asia", "mittal south asia institute", "lakshmi mittal south asia institute", "lakshmi mittal"],
         ["Center for Middle Eastern Studies", "cmes"], "Center for African Studies",
         ["Charles Warren Center", "warren"], "Rowland Institute", "Black Hole Initiative",
         "Harvard Forest", "Dumbarton Oaks", ["Center for Hellenic Studies", "chs"],
         ["Ukrainian Research Institute", "huri"],
         ["Joint Center for Housing Studies", "jchs", "housing studies"], "Petrie-Flom Center",
         ["Program on Negotiation", "pon"], "Center on the Developing Child", "FXB Center",
-        "Center for Brain Science", ["Center for Nanoscale Systems", "cns"],
+        ["Center for Brain Science", "cbs"], ["Center for Nanoscale Systems", "cns"],
         ["Harvard Quantum Initiative", "hqi"], ["Harvard Data Science Initiative", "hdsi"],
         "Project Zero", "Human Flourishing Program", "Ragon Institute", "Center for Jewish Studies",
-        ["Center for the Study of World Religions", "cswr", "world religions"]
+        ["Center for the Study of World Religions", "cswr", "world religions"],
+        ["Mind Brain Behavior Interfaculty Initiative", "mind brain behavior", "mbb"],
+        ["Harvard Global Health Institute", "ghi", "hghi"],
+        ["Center for Geographic Analysis", "cga"]
       ],
       concentrator: [
-        "Shorenstein Center", "Ash Center", ["Weatherhead Center", "wcfia"],
-        ["Hutchins Center", "du bois institute"],
+        "Shorenstein Center", ["Ash Center", "harvard kennedy school ash center"],
+        ["Weatherhead Center", "wcfia"], ["Hutchins Center", "du bois institute"],
         ["Safra Center for Ethics", "safra", "edmond and lily safra center for ethics", "ethics"],
         "Kempner Institute", "Salata Institute",
         ["Mahindra Humanities Center", "mahindra", "humanities"],
@@ -484,7 +496,9 @@ var DS_PROMPTS = [
         "Opportunity Insights", ["Harvard Stem Cell Institute", "hsci"],
         ["Institute for Quantitative Social Science", "iqss"], ["Nieman Foundation", "nieman"],
         ["Center for European Studies", "ces", "minda de gunzburg center for european studies"],
-        ["Carr-Ryan Center for Human Rights", "carr", "carr ryan", "carr center for human rights policy"]
+        ["Carr-Ryan Center for Human Rights", "carr", "carr ryan", "carr center for human rights policy"],
+        ["Harvard University Center for the Environment", "huce", "center for the environment"],
+        ["Center for American Political Studies", "caps"]
       ],
       firstyear: [
         ["Berkman Klein Center", "berkman", "berkman center for internet and society"],
@@ -509,21 +523,21 @@ var DS_PROMPTS = [
     answers: {
       veritas: [["Chemistry and Physics", "chem and physics", "chem phys"]],
       deepcut: [
-        ["Germanic Languages and Literatures", "german", "germanic studies", "germanic languages"],
+        ["Germanic Languages and Literatures", "german", "germanic studies", "germanic languages", "germanic languages and literature"],
         "South Asian Studies",
         ["Slavic Literatures and Cultures", "slavic", "slavic languages and literatures"],
-        ["Energy, Climate, and the Environment", "ence", "energy and environment", "climate"]
+        ["Energy, Climate, and the Environment", "ence", "energy and environment"]
       ],
       concentrator: [
-        ["Engineering Sciences", "engineering", "es"], ["East Asian Studies", "eas", "ealc"],
+        ["Engineering Sciences", "es", "engineering"], ["East Asian Studies", "eas", "ealc"],
         ["Earth and Planetary Sciences", "eps"],
         ["Environmental Science and Public Policy", "espp"],
         ["Studies of Women, Gender, and Sexuality", "wgs", "women's studies", "gender studies"],
         ["Environmental Science and Engineering", "ese"],
-        ["Art, Film, and Visual Studies", "afvs", "ves", "film", "arts film and visual studies"],
+        ["Art, Film, and Visual Studies", "afvs", "arts film and visual studies", "ves", "film", "visual and environmental studies"],
         ["Comparative Study of Religion", "religion", "comparative religion"],
         ["Chemical and Physical Biology", "cpb"],
-        ["Romance Languages and Literatures", "romance languages", "rll", "romance studies"],
+        ["Romance Languages and Literatures", "romance languages", "rll", "romance studies", "romance languages and literature"],
         ["Theater, Dance, and Media", "tdm", "theater", "theatre"],
         ["Special Concentrations", "special concentration"],
         ["Near Eastern Languages and Civilizations", "nelc", "near eastern studies"]
@@ -534,10 +548,11 @@ var DS_PROMPTS = [
         ["Molecular and Cellular Biology", "mcb", "molecular biology"], ["Anthropology", "anthro"],
         "Classics", ["Biomedical Engineering", "bme"], ["History and Literature", "hist and lit"],
         "Music", ["Linguistics", "ling"], ["Integrative Biology", "ib", "oeb"],
-        ["History and Science", "hist sci"],
-        ["History of Art and Architecture", "haa", "art history", "history of art", "history of arts and architecture"],
+        ["History and Science", "hist sci", "hos"],
+        ["History of Art and Architecture", "haa", "art history", "history of art", "history of arts and architecture", "hist of art"],
         ["Human Developmental and Regenerative Biology", "hdrb"],
-        ["Human Evolutionary Biology", "heb"], ["Astrophysics", "astro", "astronomy"],
+        ["Human Biology, Behavior, and Evolution", "heb", "hbbe", "human evolutionary biology", "hebs"],
+        ["Astrophysics", "astro", "astronomy"],
         ["African and African American Studies", "aaas", "afam", "african american studies"],
         ["Comparative Literature", "comp lit"]
       ],
@@ -573,7 +588,7 @@ var DS_PROMPTS = [
       tourist: [
         "Harvard College", ["Law School", "hls"], ["Business School", "hbs"],
         ["Medical School", "hms", "med school", "medicine"],
-        ["Kennedy School", "hks", "kennedy school of government", "government"]
+        ["Kennedy School", "hks", "kennedy school of government", "ksg"]
       ],
       clever: [["Divinity School", "hds"]]
     }
@@ -592,7 +607,7 @@ var DS_PROMPTS = [
       deepcut: [
         ["Ec 1011 (advanced intermediate theory: 1011a, 1011b)", "econ 1011", "economics 1011", "ec 1011a", "econ 1011a", "economics 1011a", "ec 1011b", "econ 1011b", "economics 1011b", "advanced intermediate micro", "advanced intermediate macro"],
         ["PS 2 and PS 3 (Physical Sciences 2 and 3)", "ps 2", "phys sci 2", "physical sciences 2", "physical science 2", "physci 2", "ps 3", "phys sci 3", "physical sciences 3", "physical science 3", "physci 3", "ps 2 and 3", "premed physics"],
-        ["Chem 30 (Organic Chemistry, continued)", "chemistry 30"],
+        ["Chem 30 (Organic Chemistry)", "chemistry 30"],
         ["Stat 139 (Linear Models)", "stats 139", "statistics 139", "linear models"],
         ["CS 32 (Computational Thinking and Problem Solving)", "compsci 32", "computer science 32", "computational thinking and problem solving", "computational thinking"],
         ["CS 1 (Great Ideas in Computer Science)", "compsci 1", "computer science 1", "great ideas in computer science", "great ideas", "great ideas in cs"],
@@ -601,7 +616,7 @@ var DS_PROMPTS = [
         ["ECE 50 (Intro to Electrical Engineering; formerly ES 50)", "es 50", "engineering sciences 50", "eng sci 50", "engineering science 50", "electrical engineering 50", "electrical and computer engineering 50", "intro electrical engineering", "introduction to electrical engineering", "introductory electrical engineering"],
         ["Math 23 (Linear Algebra and Real Analysis)", "mathematics 23", "maths 23", "math 23a", "mathematics 23a", "maths 23a", "math 23b", "mathematics 23b", "maths 23b", "math 23c", "mathematics 23c", "maths 23c", "linear algebra and real analysis"],
         ["Applied Math 22a (Solving and Optimizing)", "am 22a", "applied mathematics 22a", "apmth 22a", "apmath 22a", "am 22", "applied math 22", "applied mathematics 22", "apmth 22", "apmath 22", "am 22b", "applied math 22b", "applied mathematics 22b", "apmth 22b", "apmath 22b", "am 21a", "applied math 21a", "applied mathematics 21a", "apmth 21a", "apmath 21a", "am 21b", "applied math 21b", "applied mathematics 21b", "apmth 21b", "apmath 21b", "am 21", "applied math 21", "applied mathematics 21", "apmth 21", "apmath 21", "solving and optimizing", "integrating and approximating"],
-        ["Gov 10 (Foundations of Political Thought)", "government 10", "govt 10", "foundations of political theory", "foundations of political thought", "political theory", "political thought", "intro political theory", "introduction to political theory", "introductory political theory", "intro political thought", "introduction to political thought", "introductory political thought"],
+        ["Gov 10 (Foundations of Political Theory)", "government 10", "govt 10", "foundations of political theory", "foundations of political thought", "political theory", "political thought", "intro political theory", "introduction to political theory", "introductory political theory", "intro political thought", "introduction to political thought", "introductory political thought"],
         ["Anime as Global Popular Culture (Gen Ed 1042)", "gen ed 1042", "general education 1042", "anime"],
         ["Rationality (Gen Ed 1066)", "gen ed 1066", "general education 1066", "pinkers rationality", "pinker rationality"],
         ["Positive Psychology (Psychology 1504)", "psych 1504", "psychology 1504", "psy 1504", "positive psych", "pos psych"],
@@ -611,10 +626,10 @@ var DS_PROMPTS = [
       ],
       concentrator: [
         ["Math Ma and Mb (Introduction to Functions and Calculus)", "math ma", "math mb", "mathematics ma", "mathematics mb", "math ma5", "functions and calculus", "intro functions and calculus", "introduction to functions and calculus", "introductory functions and calculus"],
-        ["CS 1200 (Algorithms and their Limitations; formerly CS 120)", "compsci 1200", "computer science 1200", "cs 120", "compsci 120", "computer science 120", "algorithms and their limitations", "intro algorithms and their limitations", "introduction to algorithms and their limitations", "introductory algorithms and their limitations", "intro algorithms", "introduction to algorithms", "introductory algorithms"],
+        ["CS 1200 (Intro to Algorithms, Computability, and Complexity; formerly CS 120)", "compsci 1200", "computer science 1200", "cs 120", "compsci 120", "computer science 120", "algorithms and their limitations", "intro algorithms and their limitations", "introduction to algorithms and their limitations", "introductory algorithms and their limitations", "intro algorithms", "introduction to algorithms", "introductory algorithms"],
         ["CS 1090 (Data Science 1 and 2; formerly CS 109a/b)", "compsci 1090", "computer science 1090", "cs 1090a", "compsci 1090a", "computer science 1090a", "cs 1090b", "compsci 1090b", "computer science 1090b", "cs 109", "compsci 109", "computer science 109", "cs 109a", "compsci 109a", "computer science 109a", "cs 109b", "compsci 109b", "computer science 109b", "stat 109", "stats 109", "statistics 109", "stat 109a", "stats 109a", "statistics 109a", "stat 109b", "stats 109b", "statistics 109b", "ac 209", "ac 209a", "ac 209b", "data science", "data science 1", "data science 2", "intro data science", "introduction to data science", "introductory data science"],
         ["CS 1810 (Machine Learning; formerly CS 181)", "compsci 1810", "computer science 1810", "cs 181", "compsci 181", "computer science 181", "machine learning", "intro machine learning", "introduction to machine learning", "introductory machine learning"],
-        ["CS 1820 (AI planning and learning; formerly CS 182)", "compsci 1820", "computer science 1820", "cs 182", "compsci 182", "computer science 182", "planning and learning methods in ai", "artificial intelligence", "intro artificial intelligence", "introduction to artificial intelligence", "introductory artificial intelligence"],
+        ["CS 1820 (Artificial Intelligence; formerly CS 182)", "compsci 1820", "computer science 1820", "cs 182", "compsci 182", "computer science 182", "planning and learning methods in ai", "artificial intelligence", "intro artificial intelligence", "introduction to artificial intelligence", "introductory artificial intelligence"],
         ["CS 20 (Discrete Mathematics for Computer Science)", "compsci 20", "computer science 20", "discrete mathematics for computer science", "discrete math for computer science", "discrete mathematics", "discrete math", "discrete"],
         ["Physics 16 (Mechanics and Special Relativity)", "phys 16", "mechanics and special relativity"],
         ["LPS A (Life and Physical Sciences A)", "lps", "life and physical sciences a", "life and physical sciences", "foundational chemistry and biology"],
@@ -631,7 +646,8 @@ var DS_PROMPTS = [
         ["Tech Ethics (Gen Ed 1058)", "gen ed 1058", "general education 1058", "tech ethics ai biotech and the future of human nature", "technology ethics", "sandels tech ethics"],
         ["Gov 30 (American Government)", "government 30", "govt 30", "american government", "american government a new perspective", "american politics", "intro american government", "introduction to american government", "introductory american government", "intro american politics", "introduction to american politics", "introductory american politics"],
         ["Gov 40 (International Conflict and Cooperation)", "government 40", "govt 40", "international conflict and cooperation", "international conflict and cooperation in the modern world", "international relations", "intro international relations", "introduction to international relations", "introductory international relations"],
-        ["Taylor Swift and Her World (English 183ts)", "taylor swift", "english 183ts", "english 183"]
+        ["Taylor Swift and Her World (English 183ts)", "taylor swift", "english 183ts"],
+        ["Ec 1123 (Introduction to Econometrics)", "econ 1123", "economics 1123", "econometrics", "introduction to econometrics", "intro econometrics"]
       ],
       firstyear: [
         ["Math 1a (Introduction to Calculus)", "mathematics 1a", "maths 1a", "math 1", "mathematics 1", "maths 1", "calculus", "calc", "calculus 1", "calc 1", "intro calculus", "introduction to calculus", "introductory calculus", "intro calc", "introduction to calc", "introductory calc"],
@@ -642,8 +658,8 @@ var DS_PROMPTS = [
         ["CS 61 (Systems Programming and Machine Organization)", "compsci 61", "computer science 61", "systems programming and machine organization", "systems programming"],
         ["CS 1210 (Theoretical Computer Science; formerly CS 121)", "compsci 1210", "computer science 1210", "cs 121", "compsci 121", "computer science 121", "theoretical computer science", "theoretical cs", "theory of computation", "intro theoretical computer science", "introduction to theoretical computer science", "introductory theoretical computer science", "intro theoretical cs", "introduction to theoretical cs", "introductory theoretical cs", "intro theory of computation", "introduction to theory of computation", "introductory theory of computation"],
         ["CS 1240 (Data Structures and Algorithms; formerly CS 124)", "compsci 1240", "computer science 1240", "cs 124", "compsci 124", "computer science 124", "data structures and algorithms", "algorithms and data structures", "data structures", "algorithms", "algo", "algos"],
-        ["Stat 111 (Introduction to Statistical Inference)", "stats 111", "statistics 111", "statistical inference", "inference", "intro statistical inference", "introduction to statistical inference", "introductory statistical inference", "intro inference", "introduction to inference", "introductory inference"],
-        ["Stat 104 (Quantitative Methods for Economics)", "stats 104", "statistics 104", "quantitative methods for economics", "introduction to quantitative methods for economics", "intro to quantitative methods for economics", "intro stats", "introduction to stats", "introductory stats", "intro statistics", "introduction to statistics", "introductory statistics", "intro stat", "introduction to stat", "introductory stat"],
+        ["Stat 111 (Introduction to Theoretical Statistics)", "stats 111", "statistics 111", "statistical inference", "inference", "intro statistical inference", "introduction to statistical inference", "introductory statistical inference", "intro inference", "introduction to inference", "introductory inference"],
+        ["Stat 104 (Quantitative Methods for Economics)", "stats 104", "statistics 104", "quantitative methods for economics", "introduction to quantitative methods for economics", "intro to quantitative methods for economics"],
         ["Chem 17 (Principles of Organic Chemistry)", "chemistry 17", "principles of organic chemistry", "organic chemistry", "organic chem", "orgo", "ochem", "orgo 1"],
         ["Chem 27 (Organic Chemistry of Life)", "chemistry 27", "organic chemistry of life", "orgo 2"],
         ["Gov 20 (Foundations of Comparative Politics)", "government 20", "govt 20", "foundations of comparative politics", "comparative politics", "intro comparative politics", "introduction to comparative politics", "introductory comparative politics"],
@@ -663,7 +679,7 @@ var DS_PROMPTS = [
         ["LS 1a (Life Sciences 1a)", "life sci 1a", "life sciences 1a", "life science 1a", "ls 1", "life sci 1", "life sciences 1", "life science 1", "intro bio", "introduction to bio", "introductory bio", "intro biology", "introduction to biology", "introductory biology", "intro life sciences", "introduction to life sciences", "introductory life sciences", "intro life sci", "introduction to life sci", "introductory life sci"],
         ["LS 1b (Life Sciences 1b)", "life sci 1b", "life sciences 1b", "life science 1b"],
         ["Math 21a (Multivariable Calculus)", "mathematics 21a", "maths 21a", "math 21", "mathematics 21", "maths 21", "multivariable calculus", "multivariable calc", "multivariable", "multivar", "multi", "multi calc", "multivariate calculus"],
-        ["Math 21b (Linear Algebra and Differential Equations)", "mathematics 21b", "maths 21b", "linear algebra and differential equations", "linear algebra", "lin alg", "linear"]
+        ["Math 21b (Linear Algebra and Differential Equations)", "mathematics 21b", "maths 21b", "linear algebra and differential equations", "linear algebra", "lin alg"]
       ],
       clever: [
         ["Math 55", "mathematics 55", "maths 55", "math 55a", "mathematics 55a", "maths 55a", "math 55b", "mathematics 55b", "maths 55b", "honors abstract algebra", "honors real and complex analysis", "studies in algebra and group theory", "studies in real and complex analysis"]
@@ -693,18 +709,17 @@ var DS_PROMPTS = [
       concentrator: [
         ["Hindi-Urdu", "hindi", "urdu"], ["Swahili", "kiswahili"], "Sanskrit",
         ["Turkish", "ottoman turkish"], ["Persian", "farsi"], "Vietnamese", "Thai", "Polish",
-        "Yiddish", "Swedish", "Modern Greek", "Cantonese",
+        "Yiddish", "Swedish", ["Modern Greek", "greek"], "Cantonese",
         ["Indonesian", "bahasa indonesia", "bahasa"], "Ukrainian", "Czech", "Yoruba",
-        ["Irish", "gaelic", "modern irish", "irish gaelic"], "Tibetan", ["Bengali", "bangla"],
-        "Tamil", "Nepali", "Catalan", "Armenian", ["Haitian Creole", "creole", "kreyol", "haitian"],
+        ["Irish", "modern irish", "irish gaelic", "gaelic"], "Tibetan", ["Bengali", "bangla"],
+        "Tamil", "Nepali", "Catalan", "Armenian", ["Haitian Creole", "kreyol", "haitian", "creole"],
         ["Twi", "akan"], ["Zulu", "isizulu"], "Igbo", "Amharic", "Hausa", "Wolof",
         ["Old English", "anglo-saxon"]
       ],
       firstyear: [
         "German", "Italian", "Latin", "Japanese", "Korean", "Arabic", "Russian", "Portuguese",
         ["Hebrew", "modern hebrew", "biblical hebrew", "classical hebrew"],
-        ["Ancient Greek", "greek", "classical greek"],
-        ["American Sign Language", "asl", "sign language"]
+        ["Ancient Greek", "classical greek"], ["American Sign Language", "asl", "sign language"]
       ],
       tourist: ["Spanish", "French", ["Chinese", "mandarin", "mandarin chinese"]],
       clever: []
@@ -730,15 +745,18 @@ var DS_PROMPTS = [
         ["NSF Graduate Research Fellowship", "nsf", "nsf grfp", "grfp"], "Beinecke Scholarship",
         ["Yenching Scholars", "yenching academy"], ["Senior 48", "senior forty-eight"],
         ["Mellon Mays Undergraduate Fellowship", "mellon mays", "mmuf"],
-        ["Commencement oration", "latin oration", "latin salutatory", "commencement speaker", "senior english oration"]
+        ["Commencement oration", "latin oration", "latin salutatory", "senior english oration"],
+        "Boren Scholarship", ["Critical Language Scholarship", "cls"], "Gilman Scholarship",
+        "Udall Scholarship", ["Herchel Smith Harvard Scholarship", "herchel smith"],
+        ["Le Baron Russell Briggs Prize", "briggs prize", "briggs traveling prize"]
       ],
       concentrator: [
         ["Hoopes Prize", "thomas t hoopes prize"], "Schwarzman Scholars",
         ["Gates Cambridge", "gates"], "Goldwater Scholarship", "Knight-Hennessy",
         "John Harvard Scholar", "Harvard College Scholar", ["Junior 24", "junior twenty-four"],
         ["Detur Book Prize", "detur"], ["class marshal", "first marshal", "senior class marshal"],
-        "Mitchell Scholarship", "Churchill Scholarship",
-        ["PRISE", "program for research in science and engineering"]
+        ["Mitchell Scholarship", "george mitchell", "george j mitchell scholarship"],
+        "Churchill Scholarship", ["PRISE", "program for research in science and engineering"]
       ],
       firstyear: [
         "Marshall Scholarship", ["Fulbright", "fulbright grant", "fulbright program"],
@@ -758,11 +776,11 @@ var DS_PROMPTS = [
     strip: ["dining", "hall", "house", "dhall", "d", "harvard"],
     veritasNote: "Until Annenberg opened in 1996, first-years ate in the Freshman Union, the building that is now the Barker Center.",
     answers: {
-      veritas: [["Freshman Union", "harvard union", "frosh union", "freshmen union"]],
+      veritas: [["Freshman Union", "harvard union", "frosh union", "freshmen union", "old union"]],
       deepcut: [
         ["Eliot Grille", "eliot grill", "inferno", "eliot inferno", "inferno grille"],
         ["Greenhouse Café (Science Center, closed 2016)", "greenhouse"], ["Loker Commons", "loker"],
-        ["HKS Café (Kennedy School)", "hks", "kennedy school cafe", "kennedy school cafeteria", "kennedy school", "hks cafeteria"],
+        ["HKS Café (Kennedy School)", "hks", "kennedy school cafe", "kennedy school cafeteria", "kennedy school", "hks cafeteria", "cafe at hks"],
         ["HDS Commons (Divinity School)", "hds cafe", "divinity school cafe", "div school cafe", "divinity cafe", "swartz hall cafe", "divinity school commons", "divinity school", "div school", "hds"],
         ["Rock Café (Divinity School, former)", "rock", "rockefeller cafe"],
         ["Sebastian's Café (Chan School)", "sebastians", "sebastian", "sebastian cafe", "chan school cafe", "hsph cafe", "public health cafe", "school of public health cafe", "kresge cafe", "kresge cafeteria", "chan school", "hsph", "school of public health", "public health school"],
@@ -785,16 +803,16 @@ var DS_PROMPTS = [
       concentrator: [
         "Cabot Café", ["Dunster Grille", "dunster grill"],
         ["Winthrop Grille", "winthrop grill", "throp grille", "throp grill"],
-        ["Quad Grille", "quad grill", "pfoho grille", "pfoho grill", "pforzheimer grille", "pforzheimer grill"],
+        ["Quad Grille", "quad grill", "pfoho grille", "pfoho grill", "pforzheimer grille", "pforzheimer grill", "quad"],
         ["Cambridge Queen's Head", "queens head", "queens head pub", "cambridge queens head pub", "the pub", "queen head"],
         ["Café Gato Rojo", "gato rojo", "gato", "gato rojo cafe"],
-        ["The Commons at Lehman Hall (Dudley Café)", "lehman hall", "lehman commons", "dudley cafe", "dudley", "gsas commons", "gsas dining hall", "gsas cafe", "graduate dining hall"],
+        ["The Commons at Lehman Hall", "lehman hall", "lehman commons", "dudley cafe", "gsas commons", "gsas dining hall", "gsas cafe", "graduate dining hall", "dudley"],
         ["SEC Café", "sec", "science and engineering complex", "science and engineering complex cafe", "sec cafeteria", "seas cafe"],
         ["Northwest Café", "northwest", "northwest labs cafe", "northwest building cafe", "northwest labs", "nw cafe"],
         ["LISE Café (Buckminster's)", "lise", "buckminsters", "buckminster", "buckminsters cafe", "buckminster cafe", "bucky's"],
-        ["Blackbird Doughnuts (Smith Campus Center)", "blackbird", "blackbird donuts", "sallys sandwiches", "sallys"],
+        ["Blackbird Doughnuts (Smith Campus Center)", "blackbird", "blackbird donuts"],
         "Bon Me (Smith Campus Center)", ["Saloniki (Smith Campus Center)", "saloniki greek"],
-        ["Chauhaus (Design School)", "chauhaus cafe", "gsd cafe", "design school cafe", "gund hall cafe", "gsd", "design school", "gund hall"],
+        ["Chauhaus (Design School)", "chauhaus cafe", "gsd cafe", "design school cafe", "gund hall cafe"],
         ["Harkness Commons (Law School)", "harkness", "the hark", "hark cafe", "harkness cafe", "harkness dining room", "law school dining hall", "law school cafe", "law school cafeteria", "hls dining hall", "hls cafe", "hls pub", "law school pub"],
         ["Spangler (Business School)", "spangler center", "spangler grille", "spangler grill", "spangler food court", "spangler cafeteria", "business school dining hall", "business school cafeteria", "hbs dining hall", "hbs cafeteria", "hbs cafe"]
       ],
@@ -803,7 +821,7 @@ var DS_PROMPTS = [
         ["Pforzheimer House", "pfoho"],
         ["Lamont Café", "lamont", "lamcaf", "lamont library cafe", "lamont library"],
         ["Quincy Grille", "quincy grill"],
-        ["Harvard Hillel (kosher dining hall)", "kosher dining hall", "rosovsky hall"],
+        ["Harvard Hillel (kosher dining hall)", "kosher dining hall", "rosovsky hall", "hillel kosher kitchen", "kosher kitchen"],
         ["Barker Café", "barker", "barker center", "barker center cafe"],
         ["Clover (Zimmer Hall, the former Science Center)", "clover food lab", "science center clover", "clover science center", "science center cafe", "zimmer hall cafe", "clover zimmer hall"],
         ["Pavement Coffeehouse (Smith Campus Center)", "pavement", "pavement coffee", "pavement cafe"]
@@ -822,7 +840,7 @@ var DS_PROMPTS = [
     prompt: "Name something on the menu in a Harvard dining hall.",
     short: "Dining hall food",
     strip: ["huds", "harvard", "bar", "station"],
-    veritasNote: "Swai, a mild white catfish, showed up on HUDS menus so often that it became a running campus joke.",
+    veritasNote: "Swai, a mild white fish, was a HUDS regular for years, turning up a few times in every four-week menu cycle.",
     answers: {
       veritas: [["Swai", "swai fish", "swai sandwich"]],
       deepcut: [
@@ -830,21 +848,19 @@ var DS_PROMPTS = [
         ["Broccoli-stuffed chicken (Sunday brunch)", "broccoli chicken", "brunch chicken", "stuffed chicken", "brunch broccoli chicken", "broccoli cheese chicken", "broccoli stuffed chicken breast"],
         ["Mississippi mud squares", "mississippi mud", "mud squares", "mississippi mud square", "mississippi mud bars", "mississippi mud pie", "mud pie"],
         "Tiramisu", ["Beef stroganoff", "stroganoff"], ["Seitan", "seitan pepper sizzle"],
-        ["Jackfruit burger", "jackfruit", "veggie burger", "vegan burger", "vegetarian burger", "plant based burger"],
-        ["Palak paneer", "paneer", "saag paneer"], "Congee",
+        ["Jackfruit burger", "jackfruit"], ["Palak paneer", "paneer", "saag paneer"],
         ["Pork belly bao", "bao", "bao bun", "bao buns", "pork belly", "hoisin pork belly", "hoisin braised pork belly", "pork bao"],
         ["Dan dan noodles", "dan dan"], ["Kimchi", "napa kimchi", "kimchee"],
-        ["Eggs Benedict", "fried eggs benedict", "egg benedict", "eggs florentine", "benedict"],
-        ["Plantains", "plantain", "fried plantains"], ["Boston baked beans", "baked beans"],
-        ["Jerk chicken", "caribbean jerk chicken", "jerk"],
-        ["Burritos and enchiladas", "burrito", "burritos", "enchilada", "enchiladas", "chicken tinga burrito", "chicken burrito", "beef enchiladas"]
+        ["Eggs Benedict", "egg benedict", "benedict"], ["Plantains", "plantain", "fried plantains"],
+        ["Boston baked beans", "baked beans"], ["Jerk chicken", "caribbean jerk chicken", "jerk"],
+        ["Burritos", "burrito", "chicken tinga burrito", "chicken burrito"], "Naan"
       ],
       concentrator: [
-        ["Nashville hot chicken sandwich", "nashville hot chicken", "nashville hot", "nashville chicken sandwich", "nashville chicken", "hot chicken sandwich", "spicy chicken sandwich", "chicken sandwich", "nashville"],
+        ["Nashville hot chicken sandwich", "nashville hot chicken", "nashville hot", "nashville chicken sandwich", "nashville chicken", "hot chicken sandwich", "nashville"],
         "Popcorn chicken",
         ["Fried chicken", "fried buttermilk chicken", "buttermilk fried chicken", "buttermilk chicken"],
-        ["Chicken tikka masala", "tikka masala", "chicken tikka", "chicken curry", "tikka"],
-        "Butter chicken", ["Orange chicken", "orange ginger chicken"],
+        ["Chicken tikka masala", "tikka masala", "chicken tikka", "tikka"], "Butter chicken",
+        ["Orange chicken", "orange ginger chicken"],
         ["Chicken wings", "wings", "smokey chicken wings", "buffalo wings"],
         ["Sweet potato fries", "sweet potato fry"], ["Tater tots", "tots", "tater tot"],
         "Garlic bread", ["Mashed potatoes", "mashed potato", "garlic mashed potatoes", "mashed"],
@@ -854,15 +870,16 @@ var DS_PROMPTS = [
         ["Potstickers", "potsticker", "dumplings", "dumpling", "edamame potstickers", "pork potstickers", "chicken potstickers", "gyoza"],
         ["Korean beef bulgogi", "bulgogi", "beef bulgogi", "korean beef", "korean bbq"],
         ["Pad thai", "shrimp pad thai", "tofu pad thai"],
-        ["Stir-fry", "chicken stir fry", "stir fry vegetables", "lo mein", "tofu lo mein", "veggie stir fry"],
+        ["Stir-fry", "chicken stir fry", "stir fry vegetables", "veggie stir fry"],
         ["Chili", "beef chili", "vegetarian chili", "veggie chili", "three bean chili", "chilli"],
         ["Cornbread", "buttermilk cornbread"], "Falafel", ["Salmon", "tandoori salmon"],
         ["Meatballs", "meatball", "meatballs in marinara", "meatball sub", "spaghetti and meatballs"],
-        ["Tomato basil ravioli soup", "tomato basil soup", "tomato soup", "ravioli soup", "tomato basil raviolini soup", "tomato ravioli soup", "tomato basil ravioli", "tomato basil", "raviolini soup"],
+        ["Tomato basil raviolini soup", "tomato basil soup", "tomato soup", "ravioli soup", "tomato ravioli soup", "tomato basil ravioli", "tomato basil", "raviolini soup"],
         ["Smoothies", "smoothie", "fruit smoothie"],
-        ["Avocado and guacamole", "avocado", "avocados", "sliced avocado", "avocado toast", "guacamole", "guac"],
+        ["Avocado", "avocados", "sliced avocado", "avocado toast", "guacamole", "guac"],
         ["Roast turkey", "turkey", "roast turkey breast", "turkey breast", "turkey dinner", "thanksgiving dinner", "turkey and stuffing"],
-        ["Barbecue (ribs, brisket, pulled pork)", "bbq", "ribs", "brisket", "pulled pork", "bbq chicken", "bbq ribs", "beef brisket", "bbq brisket", "honey glazed ribs", "bbq pulled pork"]
+        ["Barbecue (ribs)", "bbq", "ribs", "brisket", "pulled pork", "bbq chicken", "bbq ribs", "beef brisket", "bbq brisket", "honey glazed ribs", "bbq pulled pork"],
+        ["Lasagna", "lasagne", "vegetable lasagna"], "Cheesecake"
       ],
       firstyear: [
         ["General Gao's chicken", "general gao", "general gaos", "general gao chicken", "general tso", "general tsos", "general tso chicken", "general tsos chicken", "gen gao", "gen gaos chicken", "gen gao chicken", "general gau", "general gaus chicken", "general gau chicken", "general tsos tofu", "general gaos tofu", "general tso tofu", "general gao tofu", "generals chicken", "gao", "tso", "gaos"],
@@ -877,7 +894,7 @@ var DS_PROMPTS = [
         ["Quesadilla", "quesadillas", "cheese quesadilla", "chicken quesadilla", "beef fajita quesadilla", "quesadila"],
         ["Hot dogs", "hot dog", "frankfurter"],
         ["Cookies", "cookie", "chocolate chip cookie", "chocolate chip cookies", "oatmeal raisin cookie", "oatmeal raisin cookies", "sugar cookie", "sugar cookies", "double chocolate chip cookies"],
-        ["Cake and pie", "cake", "pie", "salted caramel cake", "strawberry cream cake", "carrot cake", "pecan pie", "pumpkin pie"],
+        ["Cake", "salted caramel cake", "strawberry cream cake", "carrot cake"],
         ["Tofu", "sesame tofu", "tofu with sesame glaze", "tofu scramble", "scrambled tofu", "grilled tofu"],
         ["PB&J", "peanut butter and jelly", "peanut butter", "peanut butter sandwich", "peanut butter and jelly sandwich", "sunbutter", "sunbutter and jelly", "jelly", "pb"],
         ["Yogurt and granola", "yogurt", "granola", "greek yogurt", "chobani", "yogurt parfait", "parfait", "plain yogurt", "soy yogurt", "yoghurt"],
@@ -893,13 +910,15 @@ var DS_PROMPTS = [
         ["Beans and lentils", "beans", "black beans", "refried beans", "pinto beans", "lentils", "chickpeas", "rice and beans", "lentil"],
         ["Tacos", "taco", "taco meat", "beef tacos"],
         ["Milk", "soy milk", "oat milk", "chocolate milk", "skim milk"],
-        ["Juice and soda", "juice", "soda", "orange juice", "oj", "apple juice", "cranberry juice", "coke", "diet coke", "soft drinks", "fountain soda", "seltzer", "sparkling water"]
+        ["Juice and soda", "juice", "soda", "orange juice", "oj", "apple juice", "cranberry juice", "coke", "diet coke", "soft drinks", "fountain soda", "seltzer", "sparkling water"],
+        ["Brownies", "brownie"], ["Pie", "pecan pie", "pumpkin pie"],
+        ["Veggie burger", "vegetarian burger", "vegan burger", "plant based burger", "black bean burger", "veggie patty"]
       ],
       tourist: [
         ["Pizza", "cheese pizza", "pepperoni pizza", "flatbread pizza"],
         ["Pasta", "spaghetti", "penne", "cavatappi", "pasta with marinara", "marinara", "alfredo", "pasta alfredo", "chicken alfredo", "whole grain pasta", "noodles", "pasta and sauce", "ravioli", "cheese ravioli"],
         ["Salad bar", "salads", "caesar salad", "greens and grains", "greens n grains", "lettuce", "quinoa"],
-        ["Grilled chicken", "chicken", "grilled chicken breast", "chicken breast", "halal chicken", "grilled chicken thigh", "chicken thigh"],
+        ["Grilled chicken", "chicken", "grilled chicken breast", "chicken breast", "halal chicken", "grilled chicken thigh", "chicken thigh", "chicken sandwich", "grilled chicken sandwich"],
         ["Burgers", "burger", "hamburger", "hamburgers", "cheeseburger", "cheeseburgers", "grilled burger", "beef burger", "halal burger"],
         ["French fries", "fries", "french fry", "waffle fries", "potato wedges"],
         ["Cereal", "cold cereal", "cheerios", "apple zings"],
@@ -927,7 +946,7 @@ var DS_PROMPTS = [
       veritas: [["The Tasty", "tasty sandwich shop"]],
       deepcut: [
         ["Yenching Restaurant", "yenching"], "Finale", "Tealuxe", "Casablanca",
-        ["Upstairs on the Square", "upstairs at the pudding", "upstairs"],
+        ["Upstairs on the Square", "upstairs", "upstairs at the pudding"],
         ["Herrell's", "herrells ice cream"], ["Toscanini's", "toscis"],
         ["Tommy's House of Pizza", "tommys"], "Elsie's", "The Wursthaus", "Cafe of India", "Rialto",
         "Sandrine's", "Night Market", "Parsnip", ["Park", "park restaurant"],
@@ -936,12 +955,14 @@ var DS_PROMPTS = [
         ["Cambridge 1", "cambridge one"], "En Boca", "Les Sablons", "Takemura", "Sabra Grill",
         ["Leo's Place", "leos"], "Cafe Sushi", ["Zoe's", "zoes diner"], ["Oggi Gourmet", "oggi"],
         "Pinkberry", "Flat Patties", "Arrow Street Crepes", "The Red House", "Tommy Doyle's",
-        "Noir", ["Legal Sea Foods", "legal"], "Chutney's", ["Kennedy's on the Square", "kennedys"]
+        "Noir", ["Legal Sea Foods", "legal"], "Chutney's", ["Kennedy's on the Square", "kennedys"],
+        ["Hi-Rise Bread Company", "hi-rise", "hi rise bakery"],
+        ["Om", "om restaurant", "om restaurant and lounge"], ["Dado Tea", "dado"]
       ],
       concentrator: [
         ["Le's", "pho pasteur"], ["Spice", "spice thai"], ["Nine Tastes", "9 tastes"],
         "The Maharaja", "Source", "Alden & Harlow", "Harvest", "Toscano", "The Sinclair",
-        "Daedalus", ["Grafton Street", "grafton street pub"], ["Mike's Pastry", "mikes"],
+        "Daedalus", ["Grafton Street", "grafton street pub", "grafton"], ["Mike's Pastry", "mikes"],
         ["L.A. Burdick", "burdick", "burdicks"], ["Henrietta's Table", "henriettas"], "Regattabar",
         ["Shay's", "shays pub"], ["Whitney's", "whitneys cafe"], ["Hourly Oyster House", "hourly"],
         ["The Longfellow Bar", "longfellow"], "Orinoco", "Wusong Road",
@@ -953,7 +974,7 @@ var DS_PROMPTS = [
         "Ben & Jerry's", "Boloco", "Qdoba", "Wagamama", ["Uno", "pizzeria uno", "unos"],
         "Bertucci's", "Fire + Ice",
         ["John Harvard's Brew House", "john harvards", "john harvard's brewery"], "Pura Vida",
-        "About Thyme"
+        "About Thyme", "Cambridge Common (restaurant)"
       ],
       firstyear: [
         ["Mr. Bartley's", "bartleys", "bartley's burger cottage", "mr bartleys burger cottage"],
@@ -981,9 +1002,9 @@ var DS_PROMPTS = [
     prompt: "Name a final club.",
     short: "Final club",
     strip: ["club"],
-    veritasNote: "The Phoenix-S.K. is the club Eduardo punches in The Social Network.",
+    veritasNote: "In The Social Network, the Phoenix-S.K. is the final club that punches Eduardo Saverin.",
     answers: {
-      veritas: [["Phoenix-S.K.", "phoenix", "px"]],
+      veritas: [["Phoenix-S.K.", "phoenix", "px", "sk"]],
       deepcut: ["La Vie", ["Sablière", "sab", "sabliere society"], "Seneca"],
       concentrator: ["Bee", ["Isis", "ic"], "Pleiades"],
       firstyear: ["Fly", "Spee", "Fox", "Owl", "Delphic", "A.D."],
@@ -1011,7 +1032,7 @@ var DS_PROMPTS = [
         ["Crew", "rowing", "heavyweight crew", "lightweight crew", "heavyweight rowing", "lightweight rowing"],
         "Baseball", ["Lacrosse", "lax"], "Tennis",
         ["Swimming and Diving", "swimming", "diving", "swim", "swim and dive"],
-        ["Track and Field", "track"]
+        ["Track and Field", "track", "indoor track", "outdoor track"]
       ],
       clever: ["Squash"]
     }
@@ -1028,7 +1049,23 @@ var DS_PROMPTS = [
       deepcut: [
         ["Harvard Educational Review", "her"], "Harvard Science Review",
         ["Harvard Law Record", "the record"], ["Harvard Data Science Review", "hdsr"],
-        "Harvard Theological Review", ["Harvard Undergraduate Law Review", "hulr"]
+        "Harvard Theological Review", ["Harvard Undergraduate Law Review", "hulr"],
+        "Harvard Review of Philosophy", ["Harvard Journal of Law & Technology", "jolt"],
+        ["Harvard Journal of Law & Public Policy", "hjlpp"],
+        ["Harvard Civil Rights-Civil Liberties Law Review", "crcl"],
+        ["Harvard Environmental Law Review", "helr"],
+        ["Harvard Journal on Legislation", "harvard journal of legislation"],
+        ["Harvard Journal of Law & Gender", "harvard women's law journal"],
+        ["Harvard Kennedy School Review", "hks review"],
+        ["Harvard Journal of Hispanic Policy", "hks journal of hispanic policy", "harvard kennedy school journal of hispanic policy", "hjhp", "hispanic policy journal"],
+        ["Harvard Journal of African American Policy", "harvard african american policy journal", "harvard journal of african american public policy", "harvard kennedy school journal of african american policy", "african american policy review"],
+        ["Asian American Policy Review", "harvard journal of asian american policy review", "aapr", "asian american policy journal"],
+        ["Harvard Design Magazine", "hdm"], "Harvard Divinity Bulletin", "Harvard Asia Quarterly",
+        "Harvard Public Health Magazine", "Harvard Medicine Magazine", "Harvard Law Bulletin",
+        ["Harvard Business School Bulletin", "hbs bulletin", "hbs magazine", "hbs alumni bulletin", "harvard business school alumni bulletin"],
+        ["HBS Working Knowledge", "working knowledge", "harvard business school working knowledge"],
+        ["Harvard Health Publishing", "harvard health letter", "harvard health"],
+        "The Harvard Ichthus", ["The Harvard Undergraduate Research Journal", "thurj"]
       ],
       concentrator: [
         ["Satire V", "satire five"], "The Harvard Salient", ["Harvard International Review", "hir"],
@@ -1040,7 +1077,7 @@ var DS_PROMPTS = [
         ["Fifteen Minutes", "fm", "fifteen minutes magazine", "15 minutes"]
       ],
       tourist: [
-        "The Harvard Crimson", ["The Harvard Lampoon", "the poon"],
+        "The Harvard Crimson", ["The Harvard Lampoon", "the poon", "harvard lampoon magazine"],
         ["Harvard Business Review", "hbr"], ["Harvard Law Review", "hlr"]
       ],
       clever: ["The Harvard Advocate"]
@@ -1075,7 +1112,7 @@ var DS_PROMPTS = [
         ["The Sheriff calling Commencement to order", "sheriff", "sheriff of middlesex county", "sheriff of middlesex", "middlesex sheriff", "middlesex county sheriff", "sheriff calls commencement to order", "sheriff opening commencement", "sheriff at commencement", "pray give us order"],
         ["Ivy Oration (Class Day)", "ivy orator", "ivy speech", "class day ivy oration"],
         ["Phi Beta Kappa Literary Exercises", "literary exercises", "pbk literary exercises", "phi beta kappa exercises", "pbk exercises", "phi beta kappa oration", "pbk oration"],
-        ["Stealing the Lampoon's ibis", "ibis", "stealing the ibis", "lampoon ibis", "ibis theft", "stealing the lampoon ibis", "crimson stealing the ibis", "crimson lampoon rivalry", "crimson vs lampoon", "crimson lampoon prank war"],
+        ["Stealing the Lampoon's ibis", "ibis", "stealing the ibis", "lampoon ibis", "ibis theft", "stealing the lampoon ibis", "crimson stealing the ibis", "crimson lampoon rivalry", "crimson vs lampoon", "crimson lampoon prank war", "lampoon ibis stealing"],
         ["Harvard Time (classes starting seven minutes late)", "seven minutes late", "7 minutes late", "seven minutes past the hour", "7 minutes past the hour", "seven minute grace period"],
         ["First Chance Dance", "first chance", "fcd"]
       ],
@@ -1084,7 +1121,7 @@ var DS_PROMPTS = [
         ["Drag Night (Adams)", "adams drag night", "drag show", "adams drag show", "adams drag ball"],
         ["Fête (Eliot)", "eliot fete", "eliot formal", "eliot spring formal"],
         ["Heaven and Hell (Currier)", "currier heaven and hell", "heaven hell party"],
-        ["Goat Roast (Dunster)", "dunster goat roast", "goat roast and petting zoo"],
+        ["Goat Roast (Dunster, goatless since 2019)", "dunster goat roast", "goat roast and petting zoo"],
         ["Glowell (Lowell)", "glowell party"],
         ["Sunday bell-ringing (Lowell)", "lowell bells", "bell ringing", "sunday bells", "russian bells", "lowell bell ringing", "ringing the lowell bells", "the bells", "klappermeisters"],
         ["Last Chance Dance", "last chance", "last chance to dance", "lcd"],
@@ -1095,11 +1132,12 @@ var DS_PROMPTS = [
         ["Family Weekend", "junior family weekend", "junior parents weekend", "first-year family weekend", "first-year parents weekend", "freshman parents weekend", "freshman family weekend", "parents weekend", "jpw"],
         ["First-Year Faculty Dinner", "faculty dinner", "faculty dinners", "freshman faculty dinner"],
         ["Love Story screening (Crimson Key)", "love story", "crimson key love story", "watching love story", "love story showing", "love story movie night"],
-        ["Comp (trying out for a club)", "comping", "comps", "the comp process", "comping clubs", "comp season"],
+        ["Comp (trying out for a club)", "comping", "comps", "the comp process", "comping clubs", "comp season", "crimson comp", "crimson comp process"],
         ["Punch (final club selection)", "punching", "punch season", "final club punch", "punch process", "getting punched"],
         ["Morning Prayers", "morning prayer", "memorial church morning prayers", "memchurch morning prayers"],
         ["Brain Break", "brain breaks"],
-        ["House formals", "formal", "spring formal", "winter formal", "spring formals", "house formal season"]
+        ["House formals", "formal", "spring formal", "winter formal", "spring formals", "house formal season", "house dance", "house dances"],
+        ["CS50 Fair", "cs50 hackathon", "cs50"], ["Senior Soirée", "senior soirees"]
       ],
       firstyear: [
         ["River Run", "river run shots", "river gods", "housing day eve"],
@@ -1113,16 +1151,16 @@ var DS_PROMPTS = [
         ["Visitas", "visitas weekend", "admitted students weekend", "prefrosh weekend"],
         "Crimson Jam", ["Mather Lather", "lather", "foam party", "mather foam party"],
         ["Lowell Tea", "tea", "tea at lowell", "thursday tea", "lowell thursday tea"],
-        ["The three things to do before graduating", "three things", "3 things", "three things before you graduate", "three things to do before you graduate", "three things before graduation", "three deeds", "widener stacks", "the stacks", "sex in the stacks", "sex in widener", "sex in the widener stacks"],
+        ["The three things to do before graduating", "three things", "3 things", "three things before you graduate", "three things to do before you graduate", "three things before graduation", "sex in the stacks", "sex in widener", "sex in the widener stacks"],
         ["Legally Blonde on the Widener steps", "legally blonde", "legally blonde screening", "watching legally blonde", "legally blonde movie night"]
       ],
       tourist: [
         ["Primal Scream", "primal", "primal scream run", "streaking", "naked run", "streaking the yard"],
-        ["Housing Day", "housing", "dorm storm", "dorm storming", "storming the yard", "housing day videos"],
-        ["The Game (Harvard-Yale)", "harvard yale", "harvard-yale game", "harvard yale football game", "harvard-yale football", "harvard vs yale", "harvard v yale", "harvard versus yale", "harvard yale tailgate", "tailgate", "the game tailgate", "harvard-yale weekend", "h-y"],
-        ["Yardfest", "springfest", "spring concert"],
+        ["Housing Day", "housing", "dorm storm", "dorm storming", "storming the yard", "housing day videos", "housing day storm", "housing day yard storm", "housing day chants", "housing day shirts", "housing day letters"],
+        ["The Game (Harvard-Yale)", "harvard yale", "harvard-yale game", "harvard yale football game", "harvard-yale football", "harvard vs yale", "harvard v yale", "harvard versus yale", "harvard-yale weekend", "h-y", "tailgate", "harvard yale tailgate", "the game tailgate"],
+        ["Yardfest", "spring concert", "yardfest concert", "springfest"],
         ["Commencement", "graduation", "commencement exercises", "morning exercises", "commencement day", "graduation day"],
-        ["John Harvard statue (tourists rub it, students pee on it)", "john harvard", "statue", "statue of three lies", "peeing on john harvard", "peeing on the john harvard statue", "pee on john harvard", "pee on the john harvard statue", "peeing on the statue", "pee on the statue", "urinating on john harvard", "urinating on the statue", "pissing on john harvard", "rubbing john harvard's foot", "rubbing the foot", "rub the foot", "rub john harvard's foot", "touching john harvard's foot", "touching the foot", "john harvard's foot", "john harvard foot", "rubbing john harvard's shoe", "john harvard's shoe", "rubbing the toe", "john harvard's toe", "rubbing the statue", "rubbing the statue's foot", "foot rub"]
+        ["John Harvard statue (tourists rub the foot)", "john harvard", "statue", "statue of three lies", "rubbing john harvard's foot", "rubbing the foot", "rub the foot", "rub john harvard's foot", "touching john harvard's foot", "touching the foot", "john harvard's foot", "john harvard foot", "rubbing john harvard's shoe", "john harvard's shoe", "rubbing the toe", "john harvard's toe", "rubbing the statue", "rubbing the statue's foot", "foot rub", "peeing on the statue", "peeing on john harvard", "pee on the statue"]
       ],
       clever: []
     }
@@ -1139,7 +1177,7 @@ var DS_PROMPTS = [
       deepcut: [
         "section kid", ["n+1", "n plus one", "n plus 1"], "walkthrough",
         ["swing housing", "swing space"], ["the Inn", "inn at harvard"], "Opening Days", "the Pit",
-        "gov jock", "Yardling", "Quadling", "advanced standing", "Straus Cup"
+        "gov jock", "Yardling", "Quadling", "Straus Cup"
       ],
       concentrator: [
         ["PAF", "peer advising fellow"], "entryway", ["tutor", "resident tutor", "house tutor"],
@@ -1152,14 +1190,14 @@ var DS_PROMPTS = [
         ["HUA", "harvard undergraduate association", "uc", "undergraduate council"],
         ["Wigg", "wigglesworth"], ["Pfoho", "pforzheimer"], ["Lev", "leverett"],
         ["the Statue", "john harvard statue"], "Lamonster", "prefrosh", ["J-term", "wintersession"],
-        ["LamCaf", "lamont cafe"], "the SEC", "Sidechat", "CGIS"
+        ["LamCaf", "lamont cafe"], "the SEC", "Sidechat", "CGIS", ["the River", "river houses"]
       ],
       firstyear: [
         "section", ["TF", "teaching fellow"], ["Expos", "expository writing"], "proctor",
         ["blocking group", "blocking", "block"], "Housing Day", ["the Berg", "annenberg"],
-        ["secondary", "secondary field"], ["punch", "punching", "punch season"], "HUDS",
-        ["d-hall", "dining hall"], "brain break", ["the Game", "harvard-yale"], "Primal Scream",
-        "River Run", "reading period", ["shopping week", "shopping period"], "Yardfest", "the Coop",
+        ["secondary", "secondary field"], ["punch", "punching", "punch season"], "HUDS", "d-hall",
+        "brain break", ["the Game", "harvard-yale"], "Primal Scream", "River Run", "reading period",
+        ["shopping week", "shopping period", "shopping", "shop week"], "Yardfest", "the Coop",
         "the MAC", ["gem", "gem class"]
       ],
       tourist: [
@@ -1183,7 +1221,7 @@ var DS_PROMPTS = [
         ["Harvard Baroque Chamber Orchestra", "hbco", "baroque orchestra", "harvard baroque", "baroque chamber", "harvard college baroque chamber orchestra"],
         ["Glee Club Lite", "lite", "hgc lite"], ["'Cliffe Notes", "cliff notes"], "Mizmor Shir",
         "ApiChorus", "VoxJazz",
-        ["Harvard Choral Fellows", "ferris choral fellows", "ferris fellows"],
+        ["Harvard Ferris Choral Fellows", "choral fellows", "ferris fellows"],
         ["Han Ma-Eum Korean Drum Troupe", "han ma-eum", "korean drum troupe"], "The Nostalgics",
         ["Harvard College Steelpan Ensemble", "steelpan ensemble", "steelpan", "steel band", "steel drums", "hcse"],
         ["Crimson Cellos", "harvard undergraduate crimson cellos", "cello ensemble"],
@@ -1245,14 +1283,15 @@ var DS_PROMPTS = [
         "TEATRO!", ["Asian Student Arts Project", "asap"],
         ["Hyperion Shakespeare Company", "hyperion", "shakespeare company", "hsc"],
         ["Harvard Deepam", "deepam bharatanatyam"],
-        ["Harvard Breakers", "breakers organization", "breakdancers", "breakdancing"],
-        ["Candela Latin Dance Troupe", "candela", "candela salsa"],
-        ["Ballet Folklórico de Aztlán", "ballet folklorico", "folklorico", "bfa"],
+        ["Harvard Breakers", "breakers organization", "breakdancers", "breakdancing", "harvard breakers dance"],
+        ["Candela Latin Dance Troupe", "candela", "candela salsa", "harvard salsa"],
+        ["Ballet Folklórico de Aztlán", "ballet folklorico", "folklorico", "raza ballet folklorico"],
         ["Passus Step Team", "passus", "step team"],
         ["Omo Naija x The Wahala Boys", "omo naija", "wahala boys", "omo naija wahala boys", "onwb"],
         ["TAPS (Harvard Undergraduate Tap Company)", "tap", "tap dance company"],
         ["Pan-African Dance and Music Ensemble", "padame", "pan african dance ensemble", "pan-african dance", "pan african dance and music"],
-        ["Harvard Undergraduate Contemporary Collective", "hucc"]
+        ["Harvard Undergraduate Contemporary Collective", "hucc", "harvard contemporary dance"],
+        ["On Harvard Time", "oht", "on harvard time sketch"]
       ],
       firstyear: [
         ["Asian American Dance Troupe", "aadt"], "Harvard Bhangra",
@@ -1264,8 +1303,8 @@ var DS_PROMPTS = [
         ["Harvard-Radcliffe Modern Dance Company", "hrmdc", "modern"]
       ],
       tourist: [
-        ["Hasty Pudding Theatricals", "hasty pudding", "the pudding", "hpt", "hasty pudding show", "hasty pudding club"],
-        ["Harvard-Radcliffe Dramatic Club", "hrdc", "drama club"],
+        ["Hasty Pudding Theatricals", "hasty pudding", "the pudding", "hpt", "hasty pudding show"],
+        ["Harvard-Radcliffe Dramatic Club", "hrdc", "drama club", "harvard-radcliffe dramatic"],
         ["Immediate Gratification Players", "igp"],
         ["Expressions Dance Company", "expressions", "edc"]
       ],
@@ -1338,8 +1377,8 @@ var DS_PROMPTS = [
       concentrator: [
         ["Kiefer Sutherland (2013)", "sutherland", "kiefer"],
         ["Marion Cotillard (2013)", "cotillard"], ["Claire Danes (2012)", "danes"],
-        ["Jay Leno (2011)", "leno"], ["Julianne Moore (2011)", "moore"],
-        ["James Franco (2009)", "franco"], ["Renée Zellweger (2009)", "zellweger"],
+        ["Jay Leno (2011)", "leno"], "Julianne Moore (2011)", ["James Franco (2009)", "franco"],
+        ["Renée Zellweger (2009)", "zellweger"],
         ["Christopher Walken (2008)", "walken", "chris walken"], ["Richard Gere (2006)", "gere"],
         ["Catherine Zeta-Jones (2005)", "zeta-jones", "catherine zeta"],
         ["Tim Robbins (2005)", "robbins"], ["Anjelica Huston (2003)", "huston"],
@@ -1365,7 +1404,7 @@ var DS_PROMPTS = [
         ["Milo Ventimiglia (2019)", "ventimiglia", "milo"], ["Mila Kunis (2018)", "kunis"],
         ["Octavia Spencer (2017)", "spencer", "octavia"],
         ["Joseph Gordon-Levitt (2016)", "gordon-levitt", "jgl", "joe gordon-levitt"],
-        "Kerry Washington (2016)", ["Amy Poehler (2015)", "poehler"],
+        ["Kerry Washington (2016)", "washington"], ["Amy Poehler (2015)", "poehler"],
         ["Helen Mirren (2014)", "mirren"], ["Neil Patrick Harris (2014)", "nph"],
         ["Jason Segel (2012)", "segel"], ["Charlize Theron (2008)", "theron", "charlize"],
         ["Ben Stiller (2007)", "stiller"], ["Halle Berry (2006)", "berry"],
@@ -1409,10 +1448,14 @@ var DS_PROMPTS = [
     veritasNote: "Bow Street bends past the Lampoon Castle.",
     answers: {
       veritas: ["Bow Street"],
-      deepcut: ["Bennett Street", "Farwell Place"],
+      deepcut: [
+        "Bennett Street", "Farwell Place", "Craigie Street", "Ash Street", "Hilliard Street",
+        "Mellen Street", "Sparks Street", "Willard Street", "Waterhouse Street", "Shepard Street",
+        "Ellery Street", "Francis Avenue", "Trowbridge Street"
+      ],
       concentrator: [
         "Linden Street", "Divinity Avenue", "Everett Street", "Arrow Street", "Appian Way",
-        "Mill Street", "Story Street", "Palmer Street", "Mason Street"
+        "Mill Street", "Story Street", "Palmer Street", "Mason Street", "Concord Avenue"
       ],
       firstyear: [
         "Garden Street", "Church Street", "Dunster Street", "Holyoke Street", "Cambridge Street",
@@ -1421,8 +1464,8 @@ var DS_PROMPTS = [
       ],
       tourist: [
         ["Massachusetts Avenue", "mass ave"],
-        ["JFK Street", "john f kennedy street", "kennedy street"], "Brattle Street",
-        ["Mount Auburn Street", "mt auburn"], ["Memorial Drive", "mem drive"]
+        ["JFK Street", "john f kennedy street", "kennedy street", "boylston street", "john kennedy street"],
+        "Brattle Street", ["Mount Auburn Street", "mt auburn"], ["Memorial Drive", "mem drive"]
       ],
       clever: []
     }
@@ -1467,17 +1510,19 @@ var DS_PROMPTS = [
       deepcut: [
         ["Schoenhof's Foreign Books", "schoenhofs"], ["WordsWorth Books", "wordsworth"],
         ["Dickson Bros.", "dickson brothers", "dickson hardware"], "Tower Records",
-        "Briggs & Briggs", ["Nini's Corner", "ninis"], "Crimson Corner",
+        "Briggs & Briggs", ["Nini's Corner (Crimson Corner)", "ninis", "crimson corner"],
         ["Igor Fokin memorial", "doo doo", "igor fokin", "puppeteer memorial"],
         ["First Parish", "first parish church"], ["Longfellow House", "longfellow"],
         ["Abbot Building", "abbot"],
         ["Design Research building", "design research", "crate and barrel"],
         ["Globe Corner Bookstore", "globe corner"], "Tess", "Oona's", "Forty Winks",
-        "Colonial Drug", "Cambridge Artists Cooperative", "Hidden Sweets"
+        "Colonial Drug", "Cambridge Artists Cooperative", "Hidden Sweets",
+        ["Harvard-Epworth Church", "harvard epworth", "harvard-epworth united methodist church"]
       ],
       concentrator: [
         ["Leavitt & Peirce", "leavitt", "leavitt and pierce"], ["Club Passim", "passim", "club 47"],
-        ["Harvard Square Theatre", "harvard square theater", "harvard square cinema"], "Black Ink",
+        ["Harvard Square Theatre", "harvard square theater", "harvard square cinema", "harvard cinema"],
+        "Black Ink",
         ["Curious George store", "curious george", "world's only curious george store"],
         ["Bob Slate Stationer", "bob slate"], "J. August", "The Andover Shop", "J. Press",
         ["Grolier Poetry Book Shop", "grolier"], ["Raven Used Books", "raven"],
@@ -1486,15 +1531,18 @@ var DS_PROMPTS = [
         "Mint Julep", ["Goorin Bros.", "goorin"], "Planet Records",
         ["In Your Ear", "in your ear records"], "Million Year Picnic",
         ["Winthrop Park", "winthrop square"], "Brattle Square",
-        ["American Repertory Theater", "a.r.t."], ["Lampoon Castle", "lampoon", "lampoon building"],
-        "Warby Parker", "Patagonia", ["Lovestruck Books", "lovestruck"], "Muji"
+        ["American Repertory Theater", "a.r.t."],
+        ["Lampoon Castle", "lampoon", "lampoon building", "harvard lampoon castle"], "Warby Parker",
+        "Patagonia", ["Lovestruck Books", "lovestruck"], "Muji",
+        ["Loeb Drama Center", "loeb", "loeb drama"]
       ],
       firstyear: [
         "Harvard Book Store",
         ["Out of Town News", "out of town", "kiosk", "harvard square kiosk", "newsstand"],
         "The Garage", ["Newbury Comics", "newbury"],
-        ["Brattle Theatre", "brattle", "brattle theater"], "CVS", ["Urban Outfitters", "urban"],
-        "The Harvard Shop", ["the Pit", "harvard square pit"]
+        ["Brattle Theatre", "brattle theater", "brattle"], "CVS", ["Urban Outfitters", "urban"],
+        "The Harvard Shop", ["the Pit", "harvard square pit"],
+        ["Harvard Station (the T)", "harvard square t stop", "harvard t stop", "harvard square station"]
       ],
       tourist: [["The Coop", "harvard coop", "harvard cooperative society"]],
       clever: []
@@ -1543,14 +1591,14 @@ var DS_PROMPTS = [
         ["Harvard Classics", "five foot shelf", "dr eliot's five foot shelf"],
         ["Harvard Vanguard Medical Associates (now Atrius Health)", "harvard vanguard", "harvard vanguard medical"],
         ["Harvard, Illinois", "harvard il", "harvard ill"],
-        ["John Harvard's Brewery & Ale House (closed 2019)", "john harvard's", "john harvard's brewery", "john harvard's brew house", "john harvard's ale house", "john harvard's pub", "john harvard brewery", "john harvard brew house", "john harvard ale house"],
+        ["John Harvard's Brewery & Ale House (Harvard Square, closed 2019)", "john harvard's", "john harvard's brewery", "john harvard's brew house", "john harvard's ale house", "john harvard's pub", "john harvard brewery", "john harvard brew house", "john harvard ale house"],
         "Stealing Harvard (2002 film)", ["Harvard mouse (OncoMouse)", "harvard mice", "oncomouse"],
         ["Harvard Beats Yale 29-29 (2008 documentary)", "harvard beats yale"]
       ],
       firstyear: [
         ["Harvard Coop", "harvard cooperative society", "harvard coop bookstore", "harvard/mit coop", "harvard/mit cooperative society"],
         ["Harvard, Massachusetts (the town)", "harvard ma", "harvard mass", "town of harvard", "harvard town", "town of harvard ma", "town of harvard massachusetts", "harvard ma town"],
-        ["Harvard-Westlake School", "harvard-westlake", "harvard school", "harvard school for boys", "hw"],
+        ["Harvard-Westlake School", "harvard-westlake", "harvard school", "harvard school for boys"],
         ["Harvard Pilgrim Health Care", "harvard pilgrim", "harvard pilgrim health", "harvard pilgrim insurance", "harvard pilgrim health plan", "hphc"],
         ["Harvard referencing (author-date citation style)", "harvard reference", "harvard references", "harvard style", "harvard citation", "harvard citations", "harvard citation style", "harvard citation format", "harvard reference style", "harvard referencing style", "harvard referencing system", "harvard style citation", "harvard style referencing", "harvard system", "harvard format"]
       ],
@@ -1558,7 +1606,7 @@ var DS_PROMPTS = [
         ["Harvard Square", "harvard sq", "harvard square cambridge"],
         ["Harvard Book Store", "harvard book shop"],
         ["Harvard station (Red Line)", "harvard t stop", "harvard t", "harvard t station", "harvard stop", "harvard square station", "harvard square t stop", "harvard square t", "harvard sq station", "harvard red line", "harvard red line station", "harvard red line stop", "harvard mbta", "harvard mbta station", "harvard subway", "harvard subway station", "harvard subway stop"],
-        ["Harvard Bridge", "harvard bridge boston", "mass ave bridge", "massachusetts avenue bridge", "smoot bridge", "mit bridge"],
+        ["Harvard Bridge", "harvard bridge boston", "mass ave bridge", "massachusetts avenue bridge", "smoot bridge", "mit bridge", "harvard bridge smoot", "smoot"],
         ["Harvard Avenue (Allston)", "harvard ave", "harvard av", "harvard ave allston", "harvard avenue station", "harvard ave station", "harvard ave t stop", "harvard ave green line"],
         ["Harvard Street", "harvard st", "harvard street cambridge", "harvard st cambridge", "harvard street brookline", "harvard st brookline"]
       ],
@@ -1580,7 +1628,7 @@ var DS_PROMPTS = [
       veritas: [["Leonard Hoar", "hoar"]],
       deepcut: [
         ["James Walker", "walker"], ["Charles Chauncy", "chauncy", "chauncey", "charles chauncey"],
-        ["Thomas Hill", "hill"], ["Benjamin Wadsworth", "wadsworth"], ["Joseph Willard", "willard"],
+        ["Thomas Hill", "hill"], ["Benjamin Wadsworth", "wadsworth"], "Joseph Willard",
         ["Samuel Langdon", "langdon"], "Samuel Willard (acting president, 1701-1707)",
         ["Urian Oakes", "oakes"], ["Samuel Locke", "locke"], ["John Rogers", "rogers"],
         ["Samuel Webber", "webber"]
@@ -1615,7 +1663,7 @@ var DS_PROMPTS = [
     answers: {
       veritas: [["McGeorge Bundy (Faculty of Arts and Sciences)", "mac bundy", "bundy"]],
       deepcut: [
-        ["Oliver Wendell Holmes Sr. (Medical School)", "oliver wendell holmes", "oliver wendell holmes senior", "holmes sr", "holmes"],
+        ["Oliver Wendell Holmes Sr. (Medical School)", "oliver wendell holmes senior", "holmes sr", "oliver wendell holmes", "holmes"],
         ["Erwin Griswold (Law School)", "erwin n griswold", "griswold"],
         ["Robert Clark (Law School)", "robert c clark", "bob clark"],
         ["James Landis (Law School)", "james m landis", "landis"],
@@ -1623,7 +1671,7 @@ var DS_PROMPTS = [
         ["Edwin Gay (Business School)", "edwin f gay", "edwin francis gay"],
         ["Wallace Donham (Business School)", "wallace b donham", "donham"],
         ["John McArthur (Business School)", "john h mcarthur", "mcarthur"],
-        ["Kim Clark (Business School)", "kim b clark", "clark"],
+        ["Kim Clark (Business School)", "kim b clark"],
         ["Jay Light (Business School)", "jay o light", "light"],
         ["Daniel Tosteson (Medical School)", "daniel c tosteson", "dan tosteson", "tosteson"],
         ["Joseph Martin (Medical School)", "joseph b martin", "joe martin", "martin"],
@@ -1760,7 +1808,12 @@ var DS_PROMPTS = [
         ["Rosabeth Moss Kanter", "rosabeth kanter", "kanter"],
         ["Amy Edmondson", "amy c edmondson", "edmondson"],
         ["Robert C. Merton (Business School)", "robert merton", "bob merton", "merton"],
-        ["Eric Lander (Medical School and Broad Institute)", "eric s lander", "lander"]
+        ["Eric Lander (Medical School and Broad Institute)", "eric s lander", "lander"],
+        ["David Gergen", "gergen"], ["Sendhil Mullainathan", "mullainathan", "sendhil"],
+        ["Ashton Carter", "carter", "ash carter"], ["Jeffrey Sachs", "sachs", "jeff sachs"],
+        ["James Engell", "engell"], ["William Kirby", "bill kirby", "kirby", "william c kirby"],
+        ["Ronald Heifetz", "ron heifetz", "heifetz"],
+        ["James Stock", "jim stock", "stock", "james h stock"]
       ],
       concentrator: [
         ["Noah Feldman", "feldman"], ["Jonathan Zittrain", "zittrain", "jz"],
@@ -1785,7 +1838,8 @@ var DS_PROMPTS = [
         ["Henry Leitner (CS50, fall 2026)", "henry h leitner", "leitner"],
         ["David Sinclair", "david a sinclair", "sinclair"], ["John Rawls", "rawls"],
         ["Gita Gopinath", "gopinath"],
-        ["Stephen Breyer (Law School)", "steve breyer", "justice breyer", "breyer"]
+        ["Stephen Breyer (Law School)", "steve breyer", "justice breyer", "breyer"],
+        ["Amy Cuddy", "cuddy", "amy j c cuddy"]
       ],
       firstyear: [
         ["Jason Furman", "furman"], ["David Laibson", "laibson"], ["Raj Chetty", "chetty"],
@@ -1853,7 +1907,8 @@ var DS_PROMPTS = [
         ["Mario Capecchi (Medicine 2007)", "capecchi"], ["Robert Fogel (Economics 1993)", "fogel"],
         ["Geoffrey Wilkinson (Chemistry 1973)", "wilkinson"],
         ["Riccardo Giacconi (Physics 2002)", "giacconi"],
-        ["Christopher Sims (Economics 2011)", "sims", "chris sims"]
+        ["Christopher Sims (Economics 2011)", "sims", "chris sims"],
+        ["Ralph Bunche (Peace 1950)", "bunche", "ralph johnson bunche"]
       ],
       concentrator: [
         ["Alvin Roth (Economics 2012)", "roth", "al roth"],
@@ -1967,18 +2022,18 @@ var DS_PROMPTS = [
     strip: [],
     veritasNote: "Rutherford B. Hayes graduated from Harvard Law School in 1845.",
     answers: {
-      veritas: [["Rutherford B. Hayes", "hayes", "rutherford hayes"]],
+      veritas: [["Rutherford B. Hayes", "hayes", "rutherford hayes", "rb hayes"]],
       deepcut: [],
       concentrator: [["John Quincy Adams", "jqa", "quincy adams", "john q adams"]],
       firstyear: [
-        ["Theodore Roosevelt", "teddy roosevelt", "roosevelt", "tr"],
-        ["George W. Bush", "bush", "george bush", "w", "dubya", "bush jr", "george bush jr", "george w bush jr"],
+        ["Theodore Roosevelt", "teddy roosevelt", "tr", "teddy", "roosevelt"],
+        ["George W. Bush", "bush", "george bush", "w", "dubya", "bush jr", "george bush jr", "george w bush jr", "gw bush"],
         ["John Adams", "adams"]
       ],
       tourist: [
-        ["Barack Obama", "obama"],
-        ["John F. Kennedy", "jfk", "kennedy", "john kennedy", "john fitzgerald kennedy"],
-        ["Franklin D. Roosevelt", "fdr", "franklin roosevelt", "franklin delano roosevelt"]
+        ["Barack Obama", "obama", "president obama", "barry obama"],
+        ["John F. Kennedy", "jfk", "kennedy", "john kennedy", "john fitzgerald kennedy", "jack kennedy"],
+        ["Franklin D. Roosevelt", "fdr", "franklin roosevelt", "franklin delano roosevelt", "roosevelt"]
       ],
       clever: []
     }
@@ -2060,7 +2115,7 @@ var DS_PROMPTS = [
         ["Beatriz Merino (Peru)", "merino", "beatriz merino lucero"]
       ],
       concentrator: [
-        ["Han Duck-soo (South Korea, acting president)", "han", "han deok-soo", "han deok-su", "han duk-soo", "duck-soo"],
+        ["Han Duck-soo (South Korea)", "han", "han deok-soo", "han deok-su", "han duk-soo", "duck-soo"],
         ["Andreas Papandreou (Greece)", "papandreou"],
         ["Antonis Samaras (Greece)", "samaras", "antonios samaras"],
         ["Gro Harlem Brundtland (Norway)", "brundtland", "gro brundtland", "gro harlem", "gro"],
@@ -2084,7 +2139,7 @@ var DS_PROMPTS = [
         ["Lawrence Wong (Singapore)", "wong"],
         ["Sebastián Piñera (Chile)", "pinera", "sebastian pinera echenique"],
         ["Maia Sandu (Moldova)", "sandu"], ["Daniel Noboa (Ecuador)", "noboa", "daniel noboa azin"],
-        ["King Frederik X (Denmark)", "frederik", "frederik of denmark", "king of denmark", "frederik henriksen", "frederik 10", "frederik the tenth"],
+        ["King Frederik X (Denmark)", "frederik", "frederik of denmark", "king of denmark", "frederik 10", "frederik the tenth", "frederik henriksen"],
         ["Carlos Salinas de Gortari (Mexico)", "salinas", "carlos salinas", "salinas de gortari"],
         ["Mary Robinson (Ireland)", "robinson"],
         ["Syngman Rhee (South Korea)", "rhee", "rhee syngman", "syngman", "lee seung-man", "yi seung-man"],
@@ -2094,8 +2149,8 @@ var DS_PROMPTS = [
         ["Mark Carney (Canada)", "carney"], ["Benazir Bhutto (Pakistan)", "bhutto", "benazir"],
         ["Pierre Trudeau (Canada)", "trudeau", "pierre elliott trudeau", "pierre e trudeau"],
         ["Ellen Johnson Sirleaf (Liberia)", "sirleaf", "ellen sirleaf", "johnson sirleaf", "ellen johnson"],
-        ["Lee Hsien Loong (Singapore)", "lhl", "hsien loong", "lee", "loong"],
-        ["Juan Manuel Santos (Colombia)", "santos", "juan santos", "jm santos"],
+        ["Lee Hsien Loong (Singapore)", "lhl", "hsien loong", "lee", "loong", "lee hsien"],
+        ["Juan Manuel Santos (Colombia)", "santos", "juan santos", "jm santos", "santos colombia"],
         ["Felipe Calderón (Mexico)", "calderon", "felipe calderon hinojosa"],
         ["Kyriakos Mitsotakis (Greece)", "mitsotakis", "kyriakos"]
       ],
@@ -2111,18 +2166,22 @@ var DS_PROMPTS = [
     veritasNote: "Edwin Land left Harvard and went on to found Polaroid.",
     answers: {
       veritas: [["Edwin Land", "land", "edwin h land"]],
-      deepcut: [["Robert Lowell", "lowell"], ["Ogden Nash", "nash"]],
+      deepcut: [
+        ["Robert Lowell", "lowell"], ["Ogden Nash", "nash"], ["Wallace Stevens", "stevens"]
+      ],
       concentrator: [
         ["William Randolph Hearst", "hearst", "william hearst"],
-        ["Buckminster Fuller", "fuller", "bucky fuller", "r buckminster fuller"],
-        ["Pete Seeger", "seeger"], ["Bonnie Raitt", "raitt"], ["Dustin Moskovitz", "moskovitz"],
+        ["Buckminster Fuller", "fuller", "bucky fuller", "r buckminster fuller", "buckminster"],
+        ["Pete Seeger", "seeger"], ["Bonnie Raitt", "raitt"],
+        ["Dustin Moskovitz", "moskovitz", "dustin", "moskovitz facebook"],
         ["Gabe Newell", "newell", "gaben"]
       ],
-      firstyear: [["Robert Frost", "frost"]],
+      firstyear: [["Robert Frost", "frost", "r frost"]],
       tourist: [
-        ["Bill Gates", "gates", "william gates"], ["Mark Zuckerberg", "zuckerberg", "zuck"]
+        ["Bill Gates", "gates", "william gates"],
+        ["Mark Zuckerberg", "zuckerberg", "zuck", "mark z"]
       ],
-      clever: [["Matt Damon", "damon"]]
+      clever: [["Matt Damon", "damon", "matthew damon"]]
     }
   },
 
@@ -2236,7 +2295,7 @@ var DS_PROMPTS = [
       concentrator: [
         ["Elisabeth Shue", "shue", "elizabeth shue"], ["Jack Lemmon", "lemmon"],
         ["Amy Brenneman", "brenneman"], ["Stockard Channing", "channing"], ["Ashley Judd", "judd"],
-        ["Yara Shahidi", "shahidi", "yara"], ["Courtney B. Vance", "vance", "courtney vance"],
+        ["Yara Shahidi", "shahidi", "yara"], ["Courtney B. Vance", "courtney vance", "vance"],
         ["Hill Harper", "harper"], ["Dean Norris", "norris"], ["Tatyana Ali", "ali", "tatiana ali"]
       ],
       firstyear: [
@@ -2244,7 +2303,7 @@ var DS_PROMPTS = [
         ["B.J. Novak", "novak"], ["Colin Jost", "jost"]
       ],
       tourist: [["Natalie Portman", "portman"], ["Matt Damon", "damon"]],
-      clever: [["Tommy Lee Jones", "tommy lee", "jones"]]
+      clever: [["Tommy Lee Jones", "tlj"]]
     }
   },
 
@@ -2258,28 +2317,30 @@ var DS_PROMPTS = [
       veritas: [["Countee Cullen", "cullen"]],
       deepcut: [
         ["Horatio Alger", "alger"], ["Conrad Aiken", "aiken"], ["Archibald MacLeish", "macleish"],
-        ["Thomas Wolfe", "wolfe"], ["Robert Lowell", "lowell"], "James Russell Lowell",
+        ["Thomas Wolfe", "wolfe"], ["Robert Lowell", "lowell"], ["James Russell Lowell", "lowell"],
         ["Ogden Nash", "nash"], ["Robert Bly", "bly"], ["Donald Hall", "hall"],
         ["Kenneth Koch", "koch"], ["Richard Wilbur", "wilbur"], ["Stanley Kunitz", "kunitz"],
         ["Walter Lippmann", "lippmann"], ["John Reed", "reed"], ["Barbara Tuchman", "tuchman"],
         ["Maxine Kumin", "kumin"], ["John P. Marquand", "marquand", "john marquand"],
         ["Owen Wister", "wister"], ["Edwin Arlington Robinson", "robinson", "e a robinson"],
-        ["Peter Benchley", "benchley"], "Robert Benchley", ["George Santayana", "santayana"],
-        ["Richard Henry Dana Jr.", "dana", "richard henry dana"], ["Elif Batuman", "batuman"],
-        ["Lev Grossman", "grossman"], ["Ben Mezrich", "mezrich"], ["Tracy K. Smith", "tracy smith"],
-        ["Gish Jen", "jen"], ["David Foster Wallace", "wallace", "dfw", "foster wallace"],
-        ["Eugene O'Neill", "oneill"], ["Siddhartha Mukherjee", "mukherjee"]
+        ["Peter Benchley", "benchley"], ["Robert Benchley", "benchley"],
+        ["George Santayana", "santayana"], ["Richard Henry Dana Jr.", "dana", "richard henry dana"],
+        ["Elif Batuman", "batuman"], ["Lev Grossman", "grossman"], ["Ben Mezrich", "mezrich"],
+        ["Tracy K. Smith", "tracy smith", "smith"], ["Gish Jen", "jen"],
+        ["David Foster Wallace", "wallace", "dfw", "foster wallace"], ["Eugene O'Neill", "oneill"],
+        ["Siddhartha Mukherjee", "mukherjee"], "Ellen Goodman"
       ],
       concentrator: [
         ["William S. Burroughs", "burroughs", "william burroughs"], ["Gertrude Stein", "stein"],
         ["Wallace Stevens", "stevens"], ["John Dos Passos", "dos passos"], ["Henry James", "james"],
         ["Susan Sontag", "sontag"], ["Erich Segal", "segal"], ["George Plimpton", "plimpton"],
         ["Doris Kearns Goodwin", "goodwin", "kearns goodwin", "doris goodwin"],
-        ["James Agee", "agee"], ["Oliver Wendell Holmes Sr.", "holmes", "oliver wendell holmes"],
+        ["James Agee", "agee"], ["Oliver Wendell Holmes Sr.", "oliver wendell holmes", "holmes"],
         ["Henry Adams", "adams"], ["Adrienne Rich", "rich"], ["John Ashbery", "ashbery"],
         ["Frank O'Hara", "ohara"], ["Ursula K. Le Guin", "le guin", "ursula le guin"],
         ["David Halberstam", "halberstam"], ["Scott Turow", "turow"], ["Atul Gawande", "gawande"],
-        ["Elizabeth Wurtzel", "wurtzel"], ["Walter Isaacson", "isaacson"]
+        ["Elizabeth Wurtzel", "wurtzel"], ["Walter Isaacson", "isaacson"],
+        ["Edward Gorey", "gorey", "gorey edward"]
       ],
       firstyear: [
         ["John Updike", "updike"], ["E.E. Cummings", "cummings"], ["Margaret Atwood", "atwood"],
@@ -2309,8 +2370,12 @@ var DS_PROMPTS = [
         ["Dean Wareham (Galaxie 500)", "wareham", "galaxie 500"], ["Robert Levin", "levin"],
         ["Daniel Pinkham", "pinkham"], ["Irving Fine", "fine"], ["Arthur Foote", "foote"],
         ["Fred Ho", "ho"], ["Aaron Goldberg", "goldberg"], ["William Christie", "christie"],
-        ["Ursula Oppens", "oppens"], ["Cole Porter", "porter"], "Chester French",
-        ["Stefan Jackiw", "jackiw"]
+        ["Ursula Oppens", "oppens"], ["Cole Porter", "porter"],
+        ["Chester French", "wallach", "dd wallach", "d.a. wallach", "drummey", "max drummey"],
+        ["Stefan Jackiw", "jackiw"], ["Randall Thompson", "thompson"],
+        ["Roger Sessions", "sessions"], ["Frederick Converse", "converse"],
+        ["Daniel Gregory Mason", "mason"], ["Thomas Lauderdale", "lauderdale", "pink martini"],
+        ["China Forbes", "forbes"], ["Charlie Albright", "albright"]
       ],
       concentrator: [
         ["Tom Lehrer", "lehrer"], ["Joshua Redman", "redman"], ["John Adams (composer)", "adams"],
@@ -2336,7 +2401,7 @@ var DS_PROMPTS = [
     answers: {
       veritas: [["Pat McInally (NFL)", "mcinally", "patrick mcinally", "pat mcinnally"]],
       deepcut: [
-        ["Saul Mariaschin (NBA)", "mariaschin"], ["Ed Smith (NBA)", "edward smith"],
+        ["Saul Mariaschin (NBA)", "mariaschin"], ["Ed Smith (NBA, 1953-54 Knicks)", "edward smith"],
         ["Wyndol Gray (NBA)", "wyndol", "wyndell gray"], ["Adam Redmond (NFL)", "redmond"],
         ["Ben Braunecker (NFL)", "braunecker", "benjamin braunecker"],
         ["Cole Toner (NFL)", "toner"], ["Aaron Shampklin (NFL)", "shampklin"],
@@ -2368,7 +2433,7 @@ var DS_PROMPTS = [
         ["Nick Easton (NFL)", "easton"], ["Desmond Bryant (NFL)", "bryant"],
         ["Isaiah Kacyvenski (NFL)", "kacyvenski"],
         ["Dan Jiggetts (NFL)", "jiggetts", "danny jiggetts"], "Truman Jones (NFL)",
-        ["Clifton Dawson (NFL)", "dawson"], ["Jack Drury (NHL)", "drury"],
+        ["Clifton Dawson (NFL)", "dawson"], "Jack Drury (NHL)",
         ["Colin Blackwell (NHL)", "blackwell"], ["Henry Thrun (NHL)", "thrun"],
         ["Sean Farrell (NHL)", "farrell"],
         ["Nick Abruzzese (NHL)", "abruzzese", "nicholas abruzzese"],
@@ -2386,7 +2451,7 @@ var DS_PROMPTS = [
         ["John Marino (NHL)", "marino"], ["Alexander Kerfoot (NHL)", "kerfoot", "alex kerfoot"],
         ["Matthew Coronato (NHL)", "coronato", "matt coronato"],
         ["Alex Laferriere (NHL)", "laferriere", "alexander laferriere"],
-        ["Dominic Moore (NHL)", "moore", "dom moore"], ["Brent Suter (MLB)", "suter"]
+        ["Dominic Moore (NHL)", "dom moore"], ["Brent Suter (MLB)", "suter"]
       ],
       tourist: [
         ["Jeremy Lin (NBA)", "lin", "linsanity"],
@@ -2416,7 +2481,7 @@ var DS_PROMPTS = [
         ["John Reed", "reed", "jack reed"], ["Robert Sherwood", "sherwood", "robert e sherwood"],
         ["Elliot Richardson", "richardson"], ["John P. Marquand", "john marquand", "marquand"],
         ["Gluyas Williams", "gluyas"], ["Ernest Thayer", "thayer", "ernest lawrence thayer"],
-        ["William Gaddis", "gaddis"], ["John Berendt", "berendt"], ["James Murdoch", "murdoch"],
+        ["William Gaddis", "gaddis"], ["John Berendt", "berendt"], "James Murdoch",
         ["Holden Karnofsky", "karnofsky", "holden"], ["Paolo Pasco", "pasco"]
       ],
       concentrator: [
@@ -2454,14 +2519,17 @@ var DS_PROMPTS = [
     veritasNote: "The Paper Chase (1973): a first-year at Harvard Law against Professor Kingsfield.",
     answers: {
       veritas: ["The Paper Chase"],
-      deepcut: ["Oliver's Story", "A Small Circle of Friends"],
+      deepcut: ["Oliver's Story", "A Small Circle of Friends", "Reversal of Fortune", "Quiz Show"],
       concentrator: [
         "With Honors", "Stealing Harvard", "The Great Debaters", "Soul Man", "The Firm",
-        "Harvard Man", "Prozac Nation"
+        "Harvard Man", "Prozac Nation", "On the Basis of Sex"
       ],
-      firstyear: ["How High"],
+      firstyear: [
+        "How High",
+        ["Legally Blonde 2: Red, White & Blonde", "legally blonde 2", "legally blonde two", "red white and blonde"]
+      ],
       tourist: ["Legally Blonde", "The Social Network", "Good Will Hunting"],
-      clever: ["Love Story"]
+      clever: [["Love Story", "love story 1970"]]
     }
   },
 
@@ -2477,7 +2545,9 @@ var DS_PROMPTS = [
         ["Toofer (30 Rock)", "james spurlock", "toofer spurlock"],
         ["Charles Emerson Winchester III (M*A*S*H)", "winchester", "charles winchester"],
         ["Thurston Howell III (Gilligan's Island)", "howell", "thurston howell"],
-        ["James Hart (The Paper Chase)", "hart"], ["Rafael Barba (Law & Order: SVU)", "barba"]
+        ["James Hart (The Paper Chase)", "hart"], ["Rafael Barba (Law & Order: SVU)", "barba"],
+        ["Shreve McCannon (Absalom, Absalom!)", "shreve", "shreve mckenzie", "shreve mackenzie", "mccannon"],
+        ["Billy Thomas (Ally McBeal)", "billy", "william thomas"]
       ],
       concentrator: [
         ["Frasier Crane (Cheers, Frasier)", "frasier", "crane"],
@@ -2509,7 +2579,7 @@ var DS_PROMPTS = [
     prompt: "Name something invented, discovered or first done at Harvard.",
     short: "Harvard first",
     strip: ["first", "of"],
-    veritasNote: "Operation Match, started by Harvard undergraduates in 1965, was the first computer dating service in the United States.",
+    veritasNote: "Operation Match, started by Harvard undergraduates in 1965, was one of the first computer dating services in the United States.",
     answers: {
       veritas: [
         ["Operation Match (computer dating, 1965)", "computer dating", "computer dating service", "computerized dating", "computer matchmaking", "computer date matching", "dating service", "dating by computer"]
@@ -2520,30 +2590,31 @@ var DS_PROMPTS = [
         ["First photograph of a star (Vega, 1850)", "photo of a star", "star photograph", "star photo", "photographing a star", "daguerreotype of a star", "daguerreotype of vega", "photograph of vega", "stellar photography", "astrophotography"],
         ["Woodward's total syntheses (quinine, chlorophyll, vitamin B12)", "woodward", "total synthesis", "quinine", "quinine synthesis", "synthesis of quinine", "synthetic quinine", "total synthesis of quinine", "vitamin b12", "b12", "vitamin b12 synthesis", "synthesis of vitamin b12", "chlorophyll synthesis", "synthesis of chlorophyll", "cholesterol synthesis", "cortisone synthesis", "strychnine synthesis", "reserpine synthesis"],
         ["Harvard architecture (computer design)", "harvard computer architecture"],
-        ["First VR headset (Ivan Sutherland's head-mounted display, 1968)", "virtual reality headset", "virtual reality", "vr", "head-mounted display", "sword of damocles", "augmented reality headset", "ar headset"],
+        ["First computer-graphics head-mounted display (Ivan Sutherland, 1968)", "vr headset", "virtual reality headset", "virtual reality", "vr", "head-mounted display", "sword of damocles", "augmented reality headset", "ar headset"],
         ["Pound-Rebka experiment (gravitational redshift, 1959)", "pound rebka", "gravitational redshift", "measuring gravitational redshift"],
         ["The flying wedge (football, 1892)", "flying wedge formation", "the wedge"],
         ["Harvard referencing (author-date citations)", "harvard citation", "harvard citations", "harvard citation style", "harvard style", "harvard reference style", "author-date citation", "author-date citations", "author-date referencing", "parenthetical citation", "parenthetical referencing"],
         ["Measles vaccine (John Enders)", "measles vaccination", "measles"],
         ["Reattaching a severed limb (Mass General, 1962)", "limb reattachment", "limb replantation", "replantation", "arm reattachment", "reattaching a severed arm", "reattaching an arm", "reattaching a limb", "reattached arm", "severed limb reattachment"],
-        ["Rugby-style football in the U.S. (Harvard v. McGill, 1874)", "rugby football", "rugby-style football", "american football", "football", "harvard mcgill game", "harvard-mcgill", "harvard vs mcgill", "rugby in america", "rugby"],
-        ["Growing poliovirus in culture (Enders, Weller and Robbins)", "poliovirus culture", "polio culture", "culturing polio", "culturing poliovirus", "growing polio in culture", "growing poliovirus", "poliovirus", "polio", "polio tissue culture"],
+        ["Rugby-style football in the U.S. (Harvard v. McGill, 1874)", "rugby football", "rugby-style football", "harvard mcgill game", "harvard-mcgill", "harvard vs mcgill", "rugby in america"],
+        ["Growing poliovirus in culture (Enders, Weller and Robbins)", "poliovirus culture", "polio culture", "culturing polio", "culturing poliovirus", "growing polio in culture", "growing poliovirus", "polio tissue culture"],
         ["Small-world experiment (six degrees of separation)", "six degrees of separation", "six degrees", "6 degrees of separation", "6 degrees", "small world problem", "small world", "milgram small world experiment"],
-        ["Chemotherapy for childhood leukemia (Sidney Farber)", "chemotherapy", "chemo", "leukemia chemotherapy", "chemotherapy for leukemia", "cancer chemotherapy", "childhood leukemia treatment"],
+        ["Chemotherapy for childhood leukemia (Sidney Farber)", "leukemia chemotherapy", "chemotherapy for leukemia", "childhood leukemia treatment"],
         ["Smallpox vaccination in America (Benjamin Waterhouse, 1800)", "smallpox vaccination", "smallpox vaccine", "smallpox", "vaccination in america", "vaccine in america", "smallpox vaccine in america"],
-        ["Leavitt's law (the Cepheid period-luminosity relation)", "leavitt law", "period-luminosity relation", "period-luminosity relationship", "period luminosity law", "cepheid period-luminosity relation", "cepheid variables", "cepheids", "standard candles"]
+        ["Leavitt's law (the Cepheid period-luminosity relation)", "leavitt law", "period-luminosity relation", "period-luminosity relationship", "period luminosity law", "cepheid period-luminosity relation", "cepheid variables", "cepheids", "henrietta leavitt", "henrietta swan leavitt", "leavitt"],
+        ["First full face transplant in the U.S. (Brigham and Women's, 2011)", "face transplant", "full face transplant", "facial transplant"]
       ],
       concentrator: [
-        ["VisiCalc (the first spreadsheet)", "spreadsheet", "spreadsheets", "electronic spreadsheet"],
+        ["VisiCalc (the first spreadsheet for personal computers)", "spreadsheet", "spreadsheets", "electronic spreadsheet"],
         "Napalm",
-        ["DNA sequencing (the Maxam-Gilbert method)", "sequencing dna", "gene sequencing", "maxam-gilbert sequencing", "maxam gilbert", "maxam-gilbert method"],
-        ["Nuclear magnetic resonance (NMR)", "nmr", "magnetic resonance", "nmr spectroscopy"],
-        ["Stellar classification (O B A F G K M)", "spectral classification", "stellar spectral classification", "star classification", "classification of stars", "classifying stars", "spectral classes", "obafgkm", "harvard classification", "harvard spectral classification", "oh be a fine girl kiss me"],
-        ["What stars are made of (Cecilia Payne, 1925)", "composition of stars", "stellar composition", "composition of the sun", "what the sun is made of", "stars are made of hydrogen", "stars are hydrogen and helium", "hydrogen in stars", "cecilia payne"],
+        ["Maxam-Gilbert DNA sequencing", "maxam-gilbert sequencing", "maxam gilbert", "maxam-gilbert method", "dna sequencing", "gene sequencing", "sequencing dna"],
+        ["Nuclear magnetic resonance (NMR)", "nmr", "magnetic resonance", "nmr spectroscopy", "purcell", "edward purcell"],
+        ["Stellar classification (O B A F G K M)", "spectral classification", "stellar spectral classification", "star classification", "classification of stars", "classifying stars", "spectral classes", "obafgkm", "harvard classification", "harvard spectral classification", "oh be a fine girl kiss me", "annie jump cannon", "annie cannon", "cannon"],
+        ["What stars are made of (Cecilia Payne, 1925)", "composition of stars", "stellar composition", "composition of the sun", "what the sun is made of", "stars are made of hydrogen", "stars are hydrogen and helium", "hydrogen in stars", "cecilia payne", "sun is hydrogen", "sun is made of hydrogen"],
         ["OncoMouse (the first patented animal)", "harvard mouse", "patented animal", "patented mouse", "transgenic mouse", "cancer mouse"],
         ["RoboBee", "robobees", "robot bee", "robot bees", "robotic bee", "robotic bees"],
         ["Organs-on-chips", "organ on a chip", "organs on a chip", "organ chips", "organ chip", "lung on a chip"],
-        ["Base editing (David Liu)", "base editor", "base editors", "base editing crispr", "prime editing"],
+        ["Base editing (David Liu)", "base editor", "base editors", "base editing crispr"],
         ["Slowing and stopping light (Lene Hau)", "slowing light", "stopping light", "slow light", "slowed light", "stopped light", "slowing down light", "freezing light"],
         ["First intercollegiate sporting event (Harvard-Yale race, 1852)", "intercollegiate athletics", "intercollegiate sports", "intercollegiate athletic event", "intercollegiate athletic competition", "college sporting event", "college sports", "harvard-yale regatta", "harvard-yale race", "harvard-yale boat race", "regatta"],
         ["External cardiac pacemaker (Paul Zoll, 1952)", "pacemaker", "cardiac pacemaker", "external pacemaker", "heart pacemaker"],
@@ -2558,13 +2629,13 @@ var DS_PROMPTS = [
         ["The case method", "case study method", "case studies", "case study", "casebook method", "hbs case method", "case method of teaching"],
         "Facemash", "Datamatch",
         ["Harvard Stadium (first large reinforced-concrete stadium, 1903)", "stadium", "concrete stadium", "reinforced concrete stadium", "college stadium", "football stadium", "college football stadium", "reinforced concrete"],
-        ["The Skinner box", "skinner boxes", "skinner's box", "operant conditioning chamber", "operant conditioning"],
+        ["The Skinner box", "skinner boxes", "skinner's box", "operant conditioning chamber", "operant conditioning", "skinner", "bf skinner"],
         ["The MBA degree", "mba", "mba program", "master of business administration", "masters of business administration"]
       ],
       tourist: [
-        ["Facebook", "thefacebook", "facebook.com", "thefacebook.com", "fb", "meta"],
-        ["Harvard Mark I computer", "mark i", "mark 1", "mark one", "harvard mark i", "harvard mark 1", "harvard mark one", "mark i computer", "mark 1 computer", "ascc", "ibm ascc", "automatic sequence controlled calculator", "computer", "programmable computer", "digital computer"],
-        ["Altair BASIC (Microsoft's first product)", "microsoft", "microsoft basic", "ms basic", "basic for the altair", "altair", "microsoft's first product", "microsoft's first software"],
+        ["Facebook", "thefacebook", "facebook.com", "thefacebook.com", "fb"],
+        ["Harvard Mark I computer", "mark i", "mark 1", "mark one", "harvard mark i", "harvard mark 1", "harvard mark one", "mark i computer", "mark 1 computer", "ascc", "ibm ascc", "automatic sequence controlled calculator", "computer", "programmable computer", "digital computer", "grace hopper"],
+        ["Altair BASIC (Microsoft's first product)", "microsoft basic", "ms basic", "basic for the altair", "altair", "microsoft's first product", "microsoft's first software", "microsoft"],
         ["Higher education in the American colonies (Harvard, 1636)", "higher education", "higher education in america", "american higher education", "college", "college in america", "college in the colonies", "college in the american colonies", "american college", "university", "university in america", "american university", "oldest college", "oldest university", "oldest college in america", "oldest university in america"]
       ],
       clever: []

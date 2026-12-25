@@ -10,7 +10,7 @@
      really type: a Supabase project's address and its public ("publishable" or "anon")
      key. Only the prompt, the guess and how it was scored are sent. Leave both empty to
      record nothing. */
-  var LOG = { url: "", key: "" };
+  var LOG = { url: "https://kqcdtymhaymbqetgoxfx.supabase.co", key: "sb_publishable_oeFk44PfhfrSYFtAHrSwKg_sBdMKjKE" };
 
   /* Every tier is worth a fixed number of feet. Change a number here and the whole site follows. */
   var TIERS = {
