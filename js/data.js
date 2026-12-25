@@ -822,13 +822,10 @@ var DS_PROMPTS = [
     prompt: "Name something on the menu in a Harvard dining hall.",
     short: "Dining hall food",
     strip: ["huds", "harvard", "bar", "station"],
-    veritasNote: "A Veritaffle is a dining hall waffle stamped with the Harvard shield; the special irons debuted in Dunster and Mather in 2005.",
+    veritasNote: "Swai, a mild white catfish, showed up on HUDS menus so often that it became a running campus joke.",
     answers: {
-      veritas: [
-        ["Veritaffle", "veritaffles", "veritas waffle", "veritas waffles", "veritawaffle", "shield waffle", "crest waffle", "veritas waffle iron", "veritafle"]
-      ],
+      veritas: [["Swai", "swai fish", "swai sandwich"]],
       deepcut: [
-        ["Swai", "swai fish", "swai sandwich"],
         ["Chickwich", "chickwiches", "chicken patty sandwich", "chickwhich", "chikwich"],
         ["Broccoli-stuffed chicken (Sunday brunch)", "broccoli chicken", "brunch chicken", "stuffed chicken", "brunch broccoli chicken", "broccoli cheese chicken", "broccoli stuffed chicken breast"],
         ["Mississippi mud squares", "mississippi mud", "mud squares", "mississippi mud square", "mississippi mud bars", "mississippi mud pie", "mud pie"],
@@ -869,6 +866,7 @@ var DS_PROMPTS = [
       ],
       firstyear: [
         ["General Gao's chicken", "general gao", "general gaos", "general gao chicken", "general tso", "general tsos", "general tso chicken", "general tsos chicken", "gen gao", "gen gaos chicken", "gen gao chicken", "general gau", "general gaus chicken", "general gau chicken", "general tsos tofu", "general gaos tofu", "general tso tofu", "general gao tofu", "generals chicken", "gao", "tso", "gaos"],
+        ["Veritaffle", "veritaffles", "veritas waffle", "veritas waffles", "veritawaffle", "shield waffle", "crest waffle", "veritas waffle iron", "veritafle"],
         ["Soft serve (fro-yo)", "froyo", "frozen yogurt", "soft serve ice cream", "froyo machine"],
         ["Ice cream (Sunday sundae bar)", "sundae", "sundaes", "sunday sundae", "sundae sunday", "ice cream sundae", "hot fudge sundae"],
         ["Waffles", "waffle", "belgian waffle", "belgian waffles", "malted waffles"],
