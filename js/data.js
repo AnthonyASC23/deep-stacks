@@ -520,7 +520,7 @@ var DS_PROMPTS = [
         ["Environmental Science and Public Policy", "espp"],
         ["Studies of Women, Gender, and Sexuality", "wgs", "women's studies", "gender studies"],
         ["Environmental Science and Engineering", "ese"],
-        ["Art, Film, and Visual Studies", "afvs", "ves", "film"],
+        ["Art, Film, and Visual Studies", "afvs", "ves", "film", "arts film and visual studies"],
         ["Comparative Study of Religion", "religion", "comparative religion"],
         ["Chemical and Physical Biology", "cpb"],
         ["Romance Languages and Literatures", "romance languages", "rll", "romance studies"],
@@ -535,7 +535,7 @@ var DS_PROMPTS = [
         "Classics", ["Biomedical Engineering", "bme"], ["History and Literature", "hist and lit"],
         "Music", ["Linguistics", "ling"], ["Integrative Biology", "ib", "oeb"],
         ["History and Science", "hist sci"],
-        ["History of Art and Architecture", "haa", "art history", "history of art"],
+        ["History of Art and Architecture", "haa", "art history", "history of art", "history of arts and architecture"],
         ["Human Developmental and Regenerative Biology", "hdrb"],
         ["Human Evolutionary Biology", "heb"], ["Astrophysics", "astro", "astronomy"],
         ["African and African American Studies", "aaas", "afam", "african american studies"],
@@ -1972,7 +1972,8 @@ var DS_PROMPTS = [
       concentrator: [["John Quincy Adams", "jqa", "quincy adams", "john q adams"]],
       firstyear: [
         ["Theodore Roosevelt", "teddy roosevelt", "roosevelt", "tr"],
-        ["George W. Bush", "bush", "george bush", "w", "dubya"], ["John Adams", "adams"]
+        ["George W. Bush", "bush", "george bush", "w", "dubya", "bush jr", "george bush jr", "george w bush jr"],
+        ["John Adams", "adams"]
       ],
       tourist: [
         ["Barack Obama", "obama"],

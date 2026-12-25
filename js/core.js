@@ -6,6 +6,12 @@
   var SECONDS_PER_PROMPT = 25;  // the clock on every prompt
   var EPOCH = [2026, 11, 24];   // 24 Dec 2026 is dive #1 (month is zero-based)
 
+  /* Where guesses are recorded, so the answer lists can be improved from what people
+     really type: a Supabase project's address and its public ("publishable" or "anon")
+     key. Only the prompt, the guess and how it was scored are sent. Leave both empty to
+     record nothing. */
+  var LOG = { url: "", key: "" };
+
   /* Every tier is worth a fixed number of feet. Change a number here and the whole site follows. */
   var TIERS = {
     miss:         { points: 0,   label: "Miss",         emoji: "⬛", blurb: "Nothing shelved for this one." },
@@ -111,10 +117,14 @@
     ANSWER_TIERS.forEach(function (tier) {
       (prompt.answers[tier] || []).forEach(function (entry) {
         var names = typeof entry === "string" ? [entry] : entry;
-        list.push({ name: names[0], aliases: names.slice(1), tier: tier, points: TIERS[tier].points });
+        list.push({
+          name: names[0], aliases: names.slice(1), tier: tier, points: TIERS[tier].points,
+          words: normalize(plainName(names[0])).split(" "),
+          initials: (plainName(names[0]).match(/\b[A-Z](?=\.)/g) || []).join("").toLowerCase()
+        });
       });
     });
-    var index = {}, isName = {}, words = {};
+    var index = Object.create(null), isName = Object.create(null), words = Object.create(null);
     function file(text, a, asName) {
       var spaced = normalize(text, prompt.strip), k = spaced.replace(/ /g, "");
       if (!k || isName[k]) { return; }                                   // real names win over aliases
@@ -147,6 +157,30 @@
     return answerWords.every(function (w, i) { return w.length > 3 || w === guessWords[i]; });
   }
 
+  /* Jr., Sr. and initials are never typos: "Holmes Sr." is not "Holmes Jr.", and "George
+     H. W. Bush" is not "George W. Bush". A Jr. or Sr. in the guess has to be in the answer's
+     own name. And when that name is written with initials, a one- or two-letter word in the
+     guess has to be one of the name's words or be made of those initials. */
+  var GENERATIONS = ["jr", "sr", "ii", "iii", "iv"];
+  function samePerson(guessWords, keyWords, answer) {
+    return guessWords.every(function (w) {
+      if (keyWords.indexOf(w) !== -1 || answer.words.indexOf(w) !== -1) { return true; }
+      if (GENERATIONS.indexOf(w) !== -1) { return false; }
+      if (w.length > 2 || !answer.initials || /[0-9]/.test(w)) { return true; }
+      return w.split("").every(function (ch) { return answer.initials.indexOf(ch) !== -1; });
+    });
+  }
+
+  /* A filler word typed with a slip ("libary", "stret", "teh") is still filler. */
+  function isNearFiller(word, fillers) {
+    return fillers.some(function (f) {
+      if (undoubled(f) === undoubled(word)) { return true; }
+      if (f.length >= 4) { return distance(word, f) <= 1; }
+      return f.length === 3 && word.length === 3 && distance(word, f) === 1 &&
+        word.split("").sort().join("") === f.split("").sort().join("");      // two letters swapped
+    });
+  }
+
   /* Find the answer a guess refers to, forgiving small typos. How many depends on the
      length of the answer:
        5 to 8 letters    one typo, and the first letter has to be right
@@ -159,6 +193,15 @@
   function findAnswer(prompt, guess) {
     prepare(prompt);
     var spaced = normalize(guess, prompt.strip);
+    var hit = lookUp(prompt, spaced);
+    if (hit || !spaced) { return hit; }
+    var fillers = ALWAYS_IGNORED.concat(prompt.strip || []);
+    var words = spaced.split(" ");
+    var kept = words.filter(function (w) { return !isNearFiller(w, fillers); });
+    return kept.length && kept.length < words.length ? lookUp(prompt, kept.join(" ")) : null;
+  }
+
+  function lookUp(prompt, spaced) {
     var g = spaced.replace(/ /g, "");
     if (!g) { return null; }
     if (prompt.index[g]) { return prompt.index[g]; }
@@ -172,6 +215,7 @@
       if (k.charAt(0) !== g.charAt(0) && (allowed === 1 || d > 1)) { return; }
       if (d && !shortWordsAgree(guessWords, prompt.words[i])) { return; }
       var a = prompt.index[k];
+      if (!samePerson(guessWords, prompt.words[i], a)) { return; }
       if (d < bestD || (d === bestD && a.points < best.points)) { best = a; bestD = d; }
     });
     return best;
@@ -240,34 +284,43 @@
     return prompts.map(function (p) { return p.id; }).sort();
   }
 
-  function passOrder(ids, pass) {
-    return shuffled(ids, rng(Math.imul(pass + 1, 0x9E3779B1) ^ 0x85EBCA6B));
+  /* One full trip through the pool, in a shuffled order that is the same for everyone.
+     The opening stretch of a trip never reuses the prompts that closed the trip before it,
+     so a prompt cannot turn up two days running. Only the opening stretch is ever
+     rearranged, which is why the trip before can be read off without its own fix-up. */
+  function tripOrder(ids, trip) {
+    function seeded(t) { return rng(Math.imul(t + 1, 0x9E3779B1) ^ 0x85EBCA6B); }
+    var n = ids.length;
+    var edge = Math.min(2 * PROMPTS_PER_DIVE, Math.floor(n / 3));
+    var random = seeded(trip);
+    var order = shuffled(ids, random);
+    if (!edge) { return order; }
+    var justSeen = shuffled(ids, seeded(trip - 1)).slice(n - edge);
+    var middle = n - 2 * edge;
+    for (var i = 0; i < edge; i++) {
+      if (justSeen.indexOf(order[i]) === -1) { continue; }
+      var j = edge + Math.floor(random() * middle);
+      while (justSeen.indexOf(order[j]) !== -1) { j = edge + (j - edge + 1) % middle; }
+      var held = order[i]; order[i] = order[j]; order[j] = held;
+    }
+    return order;
   }
 
-  /* The same prompt ids for everyone on a given date. The pool is dealt out in passes:
-     each pass shuffles every prompt and hands out one dive's worth per day, so no prompt
-     comes back until the pool has been used up. */
+  /* The same prompt ids for everyone on a given date. The days read straight along an
+     endless line of trips through the pool, a dive's worth each day, so every prompt is
+     used once before any prompt comes back. */
   function dailyIds(prompts, key) {
     var ids = sortedIds(prompts);
     if (!ids.length) { return []; }
     var per = Math.min(PROMPTS_PER_DIVE, ids.length);
-    var days = Math.floor(ids.length / per);                 // dives in one pass through the pool
-    var n = dayNumber(key) - 1;
-    var pass = Math.floor(n / days);
-    var order = passOrder(ids, pass), dives = [], d;
-    for (d = 0; d < days; d++) { dives.push(order.slice(d * per, (d + 1) * per)); }
-
-    /* Open each pass with the dive that shares the least with the last dive of the pass
-       before it, so a prompt rarely turns up two days running. The last dive never moves. */
-    var lastDive = passOrder(ids, pass - 1).slice((days - 1) * per, days * per);
-    var opener = 0, fewest = per + 1;
-    for (d = 0; d < days - 1; d++) {
-      var shared = dives[d].filter(function (id) { return lastDive.indexOf(id) !== -1; }).length;
-      if (shared < fewest) { fewest = shared; opener = d; }
+    var trips = {}, dive = [];
+    for (var slot = (dayNumber(key) - 1) * per; dive.length < per; slot++) {
+      var trip = Math.floor(slot / ids.length);
+      var order = trips[trip] || (trips[trip] = tripOrder(ids, trip));
+      var id = order[slot - trip * ids.length];
+      if (dive.indexOf(id) === -1) { dive.push(id); }            // only ever skips in a very small pool
     }
-    var first = dives[opener]; dives[opener] = dives[0]; dives[0] = first;
-
-    return dives[n - pass * days];
+    return dive;
   }
 
   /* Unlimited mode deals from a shuffled deck, so prompts do not repeat until the deck
@@ -287,7 +340,7 @@
 
   var api = {
     PROMPTS_PER_DIVE: PROMPTS_PER_DIVE, SECONDS_PER_PROMPT: SECONDS_PER_PROMPT, MAX_DEPTH: MAX_DEPTH,
-    TIERS: TIERS, ANSWER_TIERS: ANSWER_TIERS, RANKS: RANKS,
+    TIERS: TIERS, ANSWER_TIERS: ANSWER_TIERS, RANKS: RANKS, LOG: LOG,
     normalize: normalize, keyOf: keyOf, plainName: plainName, distance: distance, typosAllowed: typosAllowed,
     prepare: prepare, findAnswer: findAnswer, deeperCount: deeperCount, rankOf: rankOf,
     dateKey: dateKey, dayNumber: dayNumber, previousKey: previousKey,

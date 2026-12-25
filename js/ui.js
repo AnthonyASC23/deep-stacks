@@ -12,7 +12,7 @@
   var VERSION = 2;              // saved dives from an older version of the game are dropped
   var TICK = 200;               // how often the clock redraws, in milliseconds
   var today = C.dateKey(new Date());
-  var byId = {};
+  var byId = Object.create(null);
   PROMPTS.forEach(function (p) { byId[p.id] = C.prepare(p); });
 
   /* A prompt that ends with nothing shelved: the clock ran out. */
@@ -21,6 +21,15 @@
 
   var state = null;
   var ticker = null;            // the running interval: a prompt clock or the next-dive countdown
+  var lastTyped = 0;            // the last letter key (or held-down key) seen while a result was showing
+
+  /* A player still typing when a prompt ends must not dismiss the result with the next
+     Space or Enter, and a held-down Enter must not run on into the next prompt. */
+  document.addEventListener("keydown", function (e) {
+    if (!state || !state.revealing) { return; }
+    var letter = e.key && e.key.length === 1 && e.key !== " ";
+    if (e.repeat || letter || e.key === "Backspace") { lastTyped = Date.now(); }
+  }, true);
 
   /* ---------- storage ---------- */
 
@@ -43,6 +52,9 @@
     return String(text).replace(/[&<>"']/g, function (ch) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
+  }
+  function breakable(text) {                           // escaped, and allowed to wrap after a slash
+    return esc(text).replace(/\//g, "/<wbr>");
   }
   function word(n) {
     return NUMBER_WORDS[n] || String(n);
@@ -84,6 +96,47 @@
   function stopClock() {
     clearInterval(ticker);
     ticker = null;
+  }
+
+  /* ---------- recording guesses ---------- */
+
+  function recording() {
+    return !!(C.LOG && C.LOG.url && C.LOG.key && window.fetch && /^https?:$/.test(window.location.protocol)) &&
+      !navigator.globalPrivacyControl && navigator.doNotTrack !== "1";     // respect a browser that asks not to be tracked
+  }
+
+  /* Sends what was typed on one prompt, and how it was scored, to the answer-list log.
+     Nothing in it identifies the player, and a failure never gets in the way of play. */
+  function recordGuesses(prompt, result, misses, leftInBox, secondsLeft) {
+    if (!recording()) { return; }
+    function row(guess, outcome, answered) {
+      return {
+        mode: MODE,
+        dive: MODE === "daily" ? C.dayNumber(state.key) : null,
+        prompt: prompt.id,
+        guess: String(guess).slice(0, 80),
+        outcome: outcome,                               // answer, typo, miss or timeout
+        answer: answered ? result.name : null,
+        tier: answered ? result.tier : null,
+        seconds_left: answered ? secondsLeft : null
+      };
+    }
+    var rows = misses.map(function (guess) { return row(guess, "miss", false); });
+    if (result.name) { rows.push(row(result.guess, result.loose ? "typo" : "answer", true)); }
+    else { rows.push(row(leftInBox || "", "timeout", false)); }
+    try {
+      window.fetch(C.LOG.url.replace(/\/+$/, "") + "/rest/v1/guesses", {
+        method: "POST",
+        keepalive: true,
+        headers: {
+          "apikey": C.LOG.key,
+          "Authorization": "Bearer " + C.LOG.key,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(rows)
+      }).catch(function () { /* best effort */ });
+    } catch (e) { /* best effort */ }
   }
 
   /* ---------- starting a dive ---------- */
@@ -156,8 +209,9 @@
         '</ul>' +
         '<button class="btn primary" id="start">Start the descent</button>' +
         '<p class="fine">' + (MODE === "daily"
-          ? 'Everyone gets the same ' + count + ' today.' + (s.streak > 1 ? ' You are on a ' + s.streak + '-day streak.' : '')
+          ? 'Everyone gets the same ' + count + ' today.' + (s.streak > 1 && (s.lastKey === today || s.lastKey === C.previousKey(today)) ? ' You are on a ' + s.streak + '-day streak.' : '')
           : 'A fresh set every time, with no repeats until you have seen them all. Unlimited dives do not count toward your streak.') + '</p>' +
+        (recording() ? '<p class="fine">Guesses are recorded anonymously to improve the answer lists.</p>' : '') +
       '</section>';
     document.getElementById("start").addEventListener("click", begin);
   }
@@ -214,7 +268,7 @@
         '<form id="guess-form" autocomplete="off">' +
           '<label class="sr" for="guess">Your answer</label>' +
           '<input id="guess" name="guess" type="text" maxlength="80" placeholder="type an answer" ' +
-            'autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">' +
+            'autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="prompt-text">' +
           '<button class="btn dark" type="submit">Shelve it</button>' +
           '<p class="hint" id="hint" role="status">' + (state.misses.length
             ? 'Not in the catalog yet. Keep going.'
@@ -233,7 +287,8 @@
          key pressed as the clock ran out) cannot also skip past the result. */
       var readyAt = Date.now() + (result.how === "timeout" ? 900 : 350);
       next.addEventListener("click", function () {
-        if (Date.now() >= readyAt) { advance(); }
+        var now = Date.now();
+        if (now >= readyAt && now - lastTyped >= 700) { advance(); }     // not while keys are still arriving
       });
       next.focus();
       return;
@@ -259,7 +314,12 @@
 
     function tick() {
       var left = state.deadline - Date.now();
-      if (left <= 0) { timeUp(); return; }
+      if (left <= 0) {
+        var box = document.getElementById("guess");
+        if (document.hidden && box && !box.value.trim()) { return; }
+        timeUp();
+        return;
+      }
       if (left > limit) {                              // the device clock was set back
         state.deadline = Date.now() + limit;
         left = limit;
@@ -287,12 +347,13 @@
     var typed = input ? input.value.trim() : "";
     var answer = typed ? C.findAnswer(prompt, typed) : null;
     if (answer) { record(prompt, typed, answer, "answer"); }
-    else { record(prompt, typed || state.misses[state.misses.length - 1] || "", null, "timeout"); }
+    else { record(prompt, typed || state.misses[state.misses.length - 1] || "", null, "timeout", typed); }
   }
 
   function submit(text) {
     var guess = text.trim();
-    if (!guess || state.revealing) { return; }
+    if (state.revealing) { return; }
+    if (!guess) { document.getElementById("guess").focus(); return; }     // an empty Shelve it: back to the box
     if (Date.now() >= state.deadline) { timeUp(); return; }
     var prompt = currentPrompt();
     var answer = C.findAnswer(prompt, guess);
@@ -302,7 +363,9 @@
 
   /* A guess the catalog does not know: note it and let the player keep going. */
   function miss(guess) {
-    if (state.misses.indexOf(guess) === -1) { state.misses.push(guess); }
+    var seen = state.misses.indexOf(guess);
+    if (seen !== -1) { state.misses.splice(seen, 1); }
+    state.misses.push(guess);
     if (state.misses.length > 40) { state.misses.shift(); }
     persist();
     var input = document.getElementById("guess");
@@ -316,8 +379,9 @@
     card.classList.add("shake");
   }
 
-  function record(prompt, guess, answer, how) {
+  function record(prompt, guess, answer, how, leftInBox) {
     stopClock();
+    var secondsLeft = Math.max(0, Math.round((state.deadline - Date.now()) / 100) / 10);
     state.results.push({
       id: prompt.id,
       guess: guess,
@@ -328,9 +392,11 @@
       /* true when the guess only matched because a typo was forgiven */
       loose: !!answer && prompt.index[C.keyOf(guess, prompt.strip)] !== answer
     });
+    recordGuesses(prompt, state.results[state.results.length - 1], state.misses, leftInBox, secondsLeft);
     state.misses = [];
     state.deadline = null;
     state.revealing = true;
+    if (state.results.length === state.ids.length) { finish(); }         // counted even if the tab is closed here
     persist();
     setDescent();
     renderPlay();
@@ -340,9 +406,9 @@
     var missed = result.tier === "miss";
     var last = index === state.ids.length - 1;
     var html = '<div class="reveal" role="status">' +
-      '<div class="stamp t-' + result.tier + '">' + esc(labelOf(result)) + '</div>' +
-      '<p class="answer">' + esc(missed ? MISS.line : result.name) + '</p>' +
-      '<p class="gain">+' + result.points + ' ft</p>' +
+      '<div class="stamp t-' + result.tier + '" id="r-tier">' + esc(labelOf(result)) + '</div>' +
+      '<p class="answer" id="r-answer">' + breakable(missed ? MISS.line : result.name) + '</p>' +
+      '<p class="gain" id="r-gain">+' + result.points + ' ft</p>' +
       '<p class="blurb">' + esc(missed ? MISS.blurb : C.TIERS[result.tier].blurb) + '</p>';
 
     if (missed && result.guess) {
@@ -353,16 +419,17 @@
     }
     if (!missed && result.tier !== "veritas") {
       var deeper = C.deeperCount(prompt, { points: result.points });
-      html += '<p class="note">' + deeper + ' of ' + prompt.list.length + ' answers run deeper.</p>';
+      html += '<p class="note">' + deeper + ' of ' + prompt.list.length + ' answers ' + (deeper === 1 ? 'runs' : 'run') + ' deeper.</p>';
     }
     if (prompt.veritas && result.tier === "veritas") {
       html += '<p class="note gem-note"><strong>Veritas.</strong> ' + esc(prompt.veritasNote || "") + '</p>';
     } else if (prompt.veritas) {                      // not handed over: the player has to ask for it
       html += '<details class="peek"><summary>Show the Veritas answer</summary>' +
-        '<p class="note gem-note"><strong>' + esc(prompt.veritas.name) + '.</strong> ' +
+        '<p class="note gem-note"><strong>' + esc(prompt.veritas.name) + (/[.!?]$/.test(prompt.veritas.name) ? '' : '.') + '</strong> ' +
         esc(prompt.veritasNote || "") + '</p></details>';
     }
-    html += '<button class="btn dark" id="next">' + (last ? "See how deep you got" : "Next prompt") + '</button></div>';
+    html += '<button class="btn dark" id="next" aria-describedby="r-tier r-answer r-gain">' +
+      (last ? "See how deep you got" : "Next prompt") + '</button></div>';
     return html;
   }
 
@@ -432,7 +499,7 @@
           '<span class="tag t-' + r.tier + '">' + esc(labelOf(r)) + '</span>' +
         '</div>' +
         '<div class="result-main">' +
-          '<span class="result-answer' + (r.name ? '' : ' none') + '">' + esc(r.name || MISS.line) + '</span>' +
+          '<span class="result-answer' + (r.name ? '' : ' none') + '">' + breakable(r.name || MISS.line) + '</span>' +
           '<span class="result-pts">+' + r.points + ' ft</span>' +
         '</div>' +
         '<details><summary>All ' + prompt.list.length + ' answers</summary><ol class="all">' +
@@ -443,7 +510,7 @@
     app.innerHTML =
       '<section class="final">' +
         '<p class="eyebrow">' + esc(title()) + ' · complete</p>' +
-        '<h1><span class="big">' + t + '</span> ft down</h1>' +
+        '<h1 id="final-title" tabindex="-1"><span class="big">' + t + '</span> ft down</h1>' +
         '<p class="rank">Rank: <strong>' + esc(C.rankOf(t, state.ids.length)) + '</strong> <span class="of">of a possible ' +
           state.ids.length * C.TIERS.veritas.points + ' ft</span></p>' +
         '<div class="squares" aria-hidden="true">' + state.results.map(function (r) {
@@ -491,9 +558,14 @@
       });
     }
     if (MODE === "daily") { startCountdown(); }
+    if (document.activeElement === document.body) { document.getElementById("final-title").focus(); }
   }
 
   function startCountdown() {
+    if (C.dateKey(new Date()) !== today) {             // finished after midnight: keep these results on screen
+      document.getElementById("countdown").parentNode.innerHTML = '<a href="index.html">The next dive is ready.</a>';
+      return;
+    }
     function tick() {
       var el = document.getElementById("countdown");
       if (!el) { stopClock(); return; }

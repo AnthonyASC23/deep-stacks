@@ -259,7 +259,7 @@ h1 {
   gap: 1rem;
   margin-bottom: 1.25rem;
 }
-.pips { display: flex; gap: 6px; }
+.pips { display: flex; gap: 6px; min-width: 0; }
 .pip {
   width: 22px;
   height: 8px;
@@ -375,7 +375,7 @@ h1 {
   font-family: var(--mono);
   font-size: 1.2rem;
 }
-#guess::placeholder { color: #a39078; }
+#guess::placeholder { color: #766452; }
 #guess:focus { outline: none; border-bottom-color: var(--crimson); }
 .card :focus-visible { outline-color: var(--crimson); }
 
@@ -418,17 +418,17 @@ h1 {
 }
 /* Stamp inks are darker so they read on the cream card. */
 .stamp.t-miss { color: #6b5a5a; }
-.stamp.t-clever { color: #b65a10; }
+.stamp.t-clever { color: #a04e0c; }
 .stamp.t-tourist { color: #6e6253; }
 .stamp.t-firstyear { color: #17756a; }
 .stamp.t-concentrator { color: #a51c30; }
 .stamp.t-deepcut { color: #5a3fb3; }
-.stamp.t-veritas { color: #8a6400; background: rgba(241, 199, 91, 0.35); }
+.stamp.t-veritas { color: #7d5a00; background: rgba(241, 199, 91, 0.35); }
 
-.answer { margin: 0; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+.answer { margin: 0; font-size: 1.6rem; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
 .gain { margin: 0.15rem 0 0.6rem; font-family: var(--mono); font-size: 1.05rem; font-weight: 700; color: var(--crimson); }
 .blurb { margin: 0 0 0.4rem; }
-.note { margin: 0 0 0.4rem; font-size: 0.95rem; color: var(--card-muted); }
+.note { margin: 0 0 0.4rem; font-size: 0.95rem; color: var(--card-muted); overflow-wrap: anywhere; }
 .gem-note strong { color: var(--card-ink); }
 
 /* The Veritas answer waits behind a click. */
@@ -442,6 +442,7 @@ h1 {
 
 .final { text-align: center; padding-top: 1rem; }
 .final h1 { margin-bottom: 0.25rem; font-size: 1.6rem; font-weight: 400; color: var(--muted); }
+.final h1:focus { outline: none; }
 .final .big { font-size: clamp(3.5rem, 16vw, 5.5rem); font-weight: 600; color: var(--gold); letter-spacing: -0.02em; }
 .rank { margin: 0 0 1.25rem; font-size: 1.2rem; }
 .rank .of { display: block; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
@@ -474,7 +475,7 @@ h1 {
 .tag.t-concentrator { color: var(--t-concentrator); }
 .tag.t-deepcut { color: var(--t-deepcut); }
 .tag.t-veritas { color: var(--t-veritas); }
-.result-answer { font-size: 1.2rem; font-weight: 600; }
+.result-answer { font-size: 1.2rem; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
 .result-answer.none { color: var(--muted); font-weight: 400; font-style: italic; }
 .result-pts { font-family: var(--mono); font-size: 0.9rem; color: var(--gold); white-space: nowrap; }
 

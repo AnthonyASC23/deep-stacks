@@ -46,13 +46,17 @@
     <p>Spelling does not have to be perfect. Capitals, accents, punctuation and spacing are
       ignored, and common nicknames are accepted, so “pfoho” and “mass ave” both work. Small
       typos are forgiven: one slip in a short answer, two or three in a long one. Doubling a
-      letter, or missing a double, is fine on its own, so “Elliott” finds Eliot. Answers of
-      four letters or fewer have to be exact, and so do numbers, so “Stat 111” is never read
-      as “Stat 110”.</p>
+      letter, or missing a double, is fine on its own, so “Elliott” finds Eliot. The first
+      letter of a short answer has to be right, and little words of three letters or fewer,
+      like “of” or “Jr.”, have to be exact. Answers of four letters or fewer have to be exact
+      too, and so do numbers, so “Stat 111” is never read as “Stat 110”.</p>
     <p>The daily dive is the same <span data-fill="prompts">seven</span> prompts for everyone, and it
       changes at midnight your time. Prompts are dealt from a pool of about fifty, and none
       comes back until the pool has been used up. Unlimited deals you a fresh set whenever
       you want, without touching your streak.</p>
+
+    <p id="log-note" hidden>To improve the answer lists, the game records what is typed for each prompt
+      and how it was scored. Nothing else is recorded: no names, no accounts, no cookies.</p>
 
     <h2>The tiers</h2>
     <p>Every answer sits in a tier, and every tier is worth a fixed number of feet.
@@ -100,6 +104,7 @@
       Array.prototype.forEach.call(document.querySelectorAll("[data-fill]"), function (el) {
         el.textContent = values[el.getAttribute("data-fill")];
       });
+      if (C.LOG && C.LOG.url && C.LOG.key) { document.getElementById("log-note").hidden = false; }
       Array.prototype.forEach.call(document.querySelectorAll("[data-points]"), function (el) {
         el.textContent = C.TIERS[el.getAttribute("data-points")].points;
       });
